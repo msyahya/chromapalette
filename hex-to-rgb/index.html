@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HEX to RGB to HSL Converter | Chroma Palette</title>
+  <meta name="description" content="Convert colors between HEX, RGB, and HSL formats instantly. Paste any supported format and get the others. Free, runs in your browser.">
+  <link rel="canonical" href="https://chromapalette.com/hex-to-rgb/">
+  <meta property="og:title" content="HEX / RGB / HSL Converter">
+  <meta property="og:description" content="Convert colors between HEX, RGB, and HSL formats instantly.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chromapalette.com/hex-to-rgb/">
+  <meta property="og:site_name" content="Chroma Palette">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2a9d8f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d2a3a" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "HEX / RGB / HSL Converter",
+    "description": "Convert colors between HEX, RGB, and HSL formats instantly.",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://chromapalette.com/" },
+      { "@type": "ListItem", "position": 2, "name": "HEX / RGB / HSL Converter", "item": "https://chromapalette.com/hex-to-rgb/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c.6 0 1-.4 1-1 0-.3-.1-.5-.3-.7-.2-.2-.3-.5-.3-.8 0-.6.4-1 1-1h2a5 5 0 0 0 5-5c0-5.2-4-9.5-8.4-9.5z"/><circle cx="7.5" cy="10.5" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16.5" cy="10" r="1.3"/></svg>
+        </span>
+        Chroma Palette
+      </a>
+      <button class="btn btn--ghost nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span> Menu
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="/color-contrast-checker/">Contrast</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Browse</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › HEX / RGB / HSL Converter</nav>
+    <h1>HEX / RGB / HSL Converter</h1>
+    <p>Convert between HEX, RGB, and HSL instantly. Edit any field and the others update.</p>
+    <noscript><p>This tool requires JavaScript. Please enable JavaScript to use it.</p></noscript>
+
+    <section class="card" aria-label="Converter tool">
+      <label for="hex-input">HEX</label>
+      <input type="text" id="hex-input" value="#264653" maxlength="64" style="font-family:var(--font-mono);padding:.5rem .75rem;border:1px solid var(--border);border-radius:8px;width:100%;margin-bottom:1rem;" autocomplete="off">
+
+      <label for="rgb-input">RGB</label>
+      <input type="text" id="rgb-input" value="rgb(38, 70, 83)" maxlength="64" style="font-family:var(--font-mono);padding:.5rem .75rem;border:1px solid var(--border);border-radius:8px;width:100%;margin-bottom:1rem;" autocomplete="off">
+
+      <label for="hsl-input">HSL</label>
+      <input type="text" id="hsl-input" value="hsl(193, 37%, 24%)" maxlength="64" style="font-family:var(--font-mono);padding:.5rem .75rem;border:1px solid var(--border);border-radius:8px;width:100%;margin-bottom:1rem;" autocomplete="off">
+
+      <label for="picker">Color picker</label>
+      <input type="color" id="picker" value="#264653" style="width:44px;height:44px;display:block;margin-bottom:1rem;">
+
+      <div id="swatch" style="height:80px;border-radius:12px;border:1px solid var(--border);margin-bottom:1rem;"></div>
+
+      <p class="feedback" id="feedback" role="status"></p>
+
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+        <button type="button" class="btn" data-copy="#264653" data-label="HEX">Copy HEX</button>
+        <button type="button" class="btn" data-copy="rgb(38, 70, 83)" data-label="RGB">Copy RGB</button>
+        <button type="button" class="btn" data-copy="hsl(193, 37%, 24%)" data-label="HSL">Copy HSL</button>
+      </div>
+    </section>
+
+    <h2>Supported input formats</h2>
+    <p>You can paste any of these and the other fields update automatically:</p>
+    <ul>
+      <li>HEX: <code>#264653</code>, <code>264653</code>, or short <code>#abc</code></li>
+      <li>RGB: <code>rgb(38, 70, 83)</code>, <code>38 70 83</code>, or <code>38,70,83</code></li>
+      <li>HSL: <code>hsl(193, 37%, 24%)</code></li>
+    </ul>
+    <p>Conversions round-trip within ±1 on RGB channels, so repeatedly converting back and forth won't drift your colors.</p>
+
+    <h2>Related tools</h2>
+    <div class="related-tools">
+      <a href="/color-contrast-checker/">Contrast Checker</a>
+      <a href="/color-shades-generator/">Shades Generator</a>
+      <a href="/gradient-generator/">Gradient Generator</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span class="site-footer__brand">Chroma Palette</span>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="/color-contrast-checker/">Contrast Checker</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Palettes</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+      <small>© <span id="year"></span> Chroma Palette. All colors are processed locally in your browser.</small>
+      <span class="site-footer__watermark">by msyahya</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initPage, initCommandPalette, readState, writeState, copyText, announce } from "../assets/js/core/ui.js";
+    import {
+      parseHex, toHex, rgbToHsl, hslToRgb,
+      parseRgbString, parseHslString,
+    } from "../assets/js/core/color.js";
+
+    initPage("/hex-to-rgb/");
+    initCommandPalette();
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const hexInput = document.getElementById("hex-input");
+    const rgbInput = document.getElementById("rgb-input");
+    const hslInput = document.getElementById("hsl-input");
+    const picker = document.getElementById("picker");
+    const swatch = document.getElementById("swatch");
+    const feedback = document.getElementById("feedback");
+    const copyButtons = document.querySelectorAll("[data-copy]");
+
+    let rgb = { r: 38, g: 70, b: 83 };
+
+    function fmtRgb(c) { return `rgb(${c.r}, ${c.g}, ${c.b})`; }
+    function fmtHsl(c) {
+      const { h, s, l } = rgbToHsl(c);
+      const rr = (n) => Math.round(n * 10) / 10;
+      return `hsl(${Math.round(h)}, ${Math.round(s)}%, ${Math.round(l)}%)`;
+    }
+
+    function updateAll(source) {
+      if (source !== "hex") hexInput.value = toHex(rgb);
+      if (source !== "rgb") rgbInput.value = fmtRgb(rgb);
+      if (source !== "hsl") hslInput.value = fmtHsl(rgb);
+      picker.value = toHex(rgb);
+      swatch.style.background = toHex(rgb);
+      updateCopyButtons();
+      writeState({ value: toHex(rgb).slice(1).toLowerCase() });
+    }
+
+    function updateCopyButtons() {
+      copyButtons.forEach((btn) => {
+        const kind = btn.dataset.label;
+        if (kind === "HEX") btn.dataset.copy = toHex(rgb);
+        else if (kind === "RGB") btn.dataset.copy = fmtRgb(rgb);
+        else if (kind === "HSL") btn.dataset.copy = fmtHsl(rgb);
+      });
+    }
+
+    function setError(msg) {
+      feedback.textContent = msg;
+      feedback.className = "feedback is-error";
+    }
+    function clearError() {
+      feedback.textContent = "";
+      feedback.className = "feedback";
+    }
+
+    function onHex() {
+      const c = parseHex(hexInput.value);
+      if (!c) { setError("Invalid HEX — use #RGB or #RRGGBB."); return; }
+      clearError(); rgb = c; updateAll("hex");
+    }
+    function onRgb() {
+      const c = parseRgbString(rgbInput.value);
+      if (!c) { setError("Invalid RGB — use rgb(38, 70, 83) or 38 70 83."); return; }
+      clearError(); rgb = c; updateAll("rgb");
+    }
+    function onHsl() {
+      const hsl = parseHslString(hslInput.value);
+      if (!hsl) { setError("Invalid HSL — use hsl(193, 37%, 24%)."); return; }
+      clearError(); rgb = hslToRgb(hsl); updateAll("hsl");
+    }
+    function onPicker() {
+      const c = parseHex(picker.value);
+      if (!c) return;
+      rgb = c; updateAll("picker");
+    }
+
+    hexInput.addEventListener("input", onHex);
+    rgbInput.addEventListener("input", onRgb);
+    hslInput.addEventListener("input", onHsl);
+    picker.addEventListener("input", onPicker);
+
+    copyButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        copyText(btn.dataset.copy, btn);
+      });
+    });
+
+    // Restore from URL (raw user input, URL-encoded).
+    const params = readState();
+    const val = params.get("value");
+    if (val) {
+      let parsed = parseHex(val) || parseRgbString(val) || parseHslString(val);
+      if (parsed && typeof parsed.r === "number") {
+        rgb = parsed; updateAll("none");
+      } else if (parsed && typeof parsed.h === "number") {
+        rgb = hslToRgb(parsed); updateAll("none");
+      } else {
+        console.warn(`Invalid URL state: value=${val}`);
+      }
+    }
+    updateAll("none");
+  </script>
+</body>
+</html>

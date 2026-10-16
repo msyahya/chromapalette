@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chroma Palette — Free Contrast, Palette, Gradient &amp; Converter Tools</title>
+  <meta name="description" content="Free, client-side color tools for designers: WCAG contrast checker, HEX/RGB/HSL converter, shades, palette, and gradient generators. No sign-up, runs in your browser.">
+  <link rel="canonical" href="https://chromapalette.com/">
+  <meta property="og:title" content="Chroma Palette — Free Color Utilities">
+  <meta property="og:description" content="Free, client-side color tools: contrast checker, converter, shades, palette, and gradient generators.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chromapalette.com/">
+  <meta property="og:site_name" content="Chroma Palette">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f9ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Chroma Palette",
+    "url": "https://chromapalette.com/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Chroma Palette",
+    "url": "https://chromapalette.com/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c.6 0 1-.4 1-1 0-.3-.1-.5-.3-.7-.2-.2-.3-.5-.3-.8 0-.6.4-1 1-1h2a5 5 0 0 0 5-5c0-5.2-4-9.5-8.4-9.5z"/><circle cx="7.5" cy="10.5" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16.5" cy="10" r="1.3"/></svg>
+        </span>
+        Chroma Palette
+      </a>
+      <button class="btn btn--ghost nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span> Menu
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="/color-contrast-checker/">Contrast</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Browse</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__badges">
+        <span class="badge badge--primary"><span class="material-symbols-outlined" aria-hidden="true">lock</span> 100% client-side</span>
+        <span class="badge badge--success"><span class="material-symbols-outlined" aria-hidden="true">bolt</span> No sign-up</span>
+        <span class="badge badge--muted"><span class="badge__dot" aria-hidden="true"></span> WCAG 2.2 accurate</span>
+      </div>
+
+      <h1 class="hero__title">Every color tool a designer needs</h1>
+      <p class="hero__subtitle">Five focused utilities that run entirely in your browser — accurate, private, and free. No accounts, no uploads, no tracking of your colors.</p>
+
+      <div class="hero__tips">
+        <span class="material-symbols-outlined" aria-hidden="true">keyboard_command_key</span>
+        <span>Press <kbd>⌘K</kbd> to search tools</span>
+        <span aria-hidden="true">·</span>
+        <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+        <span>Click any swatch to copy its HEX</span>
+      </div>
+
+      <!-- Live workbench -->
+      <div class="workbench" aria-label="Live color workbench">
+        <div class="workbench__head">
+          <span class="workbench__label">
+            <span class="material-symbols-outlined" aria-hidden="true">palette</span> Live workbench
+          </span>
+          <div class="workbench__actions">
+            <button class="btn btn--ghost" id="shuffle-btn" type="button">
+              <span class="material-symbols-outlined" aria-hidden="true">shuffle</span> Shuffle
+            </button>
+          </div>
+        </div>
+        <div class="swatch-deck" id="swatch-deck" role="list"></div>
+        <div class="workbench__foot">
+          <div class="hue-control">
+            <span class="hue-control__label">
+              <span class="material-symbols-outlined" aria-hidden="true">tune</span> Hue
+            </span>
+            <input type="range" id="hue-slider" min="0" max="360" value="210" aria-label="Hue">
+            <span class="hue-control__val" id="hue-val">210°</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools bento -->
+    <section class="bento" aria-labelledby="tools-heading">
+      <div class="bento__head">
+        <div>
+          <p class="bento__kicker">The toolkit</p>
+          <h2 id="tools-heading">Six tools, one workspace</h2>
+        </div>
+      </div>
+
+      <div class="bento-card bento-card--7">
+        <div class="bento-card__head">
+          <span class="bento-card__icon"><span class="material-symbols-outlined" aria-hidden="true">contrast</span></span>
+          <h2>Contrast Checker</h2>
+        </div>
+        <p class="bento-card__desc">Check text and UI contrast against WCAG 2.2 AA/AAA thresholds instantly, with a live preview and one-click swap.</p>
+        <div class="bento-card__foot">
+          <a class="bento-card__link" href="/color-contrast-checker/">Open tool <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+        </div>
+      </div>
+
+      <div class="bento-card bento-card--5">
+        <div class="bento-card__head">
+          <span class="bento-card__icon"><span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span></span>
+          <h2>HEX / RGB / HSL Converter</h2>
+        </div>
+        <p class="bento-card__desc">Paste any format, get the rest instantly — synchronized fields with a color picker.</p>
+        <div class="bento-card__foot">
+          <a class="bento-card__link" href="/hex-to-rgb/">Open tool <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+        </div>
+      </div>
+
+      <div class="bento-card bento-card--6">
+        <div class="bento-card__head">
+          <span class="bento-card__icon"><span class="material-symbols-outlined" aria-hidden="true">gradient</span></span>
+          <h2>Shades Generator</h2>
+        </div>
+        <p class="bento-card__desc">Build a tint and shade ramp from any base color, ready to copy as HEX, CSS variables, or JSON.</p>
+        <div class="bento-card__foot">
+          <a class="bento-card__link" href="/color-shades-generator/">Open tool <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+        </div>
+      </div>
+
+      <div class="bento-card bento-card--6">
+        <div class="bento-card__head">
+          <span class="bento-card__icon"><span class="material-symbols-outlined" aria-hidden="true">palette</span></span>
+          <h2>Palette Generator</h2>
+        </div>
+        <p class="bento-card__desc">Generate harmonious, non-duplicate palettes and lock the colors you love. Press Space to refresh.</p>
+        <div class="bento-card__foot">
+          <a class="bento-card__link" href="/color-palette-generator/">Open tool <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+        </div>
+      </div>
+
+      <div class="bento-card bento-card--6">
+        <div class="bento-card__head">
+          <span class="bento-card__icon"><span class="material-symbols-outlined" aria-hidden="true">linear_scale</span></span>
+          <h2>Gradient Generator</h2>
+        </div>
+        <p class="bento-card__desc">Design linear and radial gradients visually, then copy production-ready CSS in one click.</p>
+        <div class="bento-card__foot">
+          <a class="bento-card__link" href="/gradient-generator/">Open tool <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+        </div>
+      </div>
+
+      <div class="bento-card bento-card--6">
+        <div class="bento-card__head">
+          <span class="bento-card__icon"><span class="material-symbols-outlined" aria-hidden="true">grid_view</span></span>
+          <h2>Browse Palettes</h2>
+        </div>
+        <p class="bento-card__desc">Explore hand-curated 4-color combinations, filter by mood, and save favorites — no account needed.</p>
+        <div class="bento-card__foot">
+          <a class="bento-card__link" href="/color-palettes/">Open gallery <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why + FAQ -->
+    <section aria-labelledby="why-heading">
+      <h2 id="why-heading">Why these tools?</h2>
+      <p>Designers waste time hopping between ad-heavy sites and half-broken converters. These tools are intentionally small, accurate, and private. They implement the WCAG luminance and contrast formulas exactly, round correctly, and keep every color on your machine.</p>
+
+      <h2>Frequently asked questions</h2>
+      <details class="faq">
+        <summary>Do I need to create an account?</summary>
+        <p>No. Every tool runs entirely in your browser. Nothing you type or paste is sent to a server.</p>
+      </details>
+      <details class="faq">
+        <summary>Are the contrast results accurate?</summary>
+        <p>Yes. The contrast checker implements the WCAG 2.x relative luminance and contrast ratio formulas and rounds threshold decisions correctly, so a value of 4.49:1 correctly fails a 4.5:1 requirement.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I share my colors with someone?</summary>
+        <p>Yes. Each tool stores its current state in the URL, so you can copy the link and the recipient sees the same colors.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span class="site-footer__brand">Chroma Palette</span>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="/color-contrast-checker/">Contrast Checker</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Palettes</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+      <small>© <span id="year"></span> Chroma Palette. All colors are processed locally in your browser.</small>
+      <span class="site-footer__watermark">by msyahya</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initPage, initCommandPalette, copyText } from "./assets/js/core/ui.js";
+    initPage("/");
+    initCommandPalette();
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // --- Hero workbench: live swatch deck + hue slider ---
+    const ROLE_NAMES = ["Background", "Surface", "Primary", "Accent", "Text"];
+    const deck = document.getElementById("swatch-deck");
+    const hueSlider = document.getElementById("hue-slider");
+    const hueVal = document.getElementById("hue-val");
+
+    function hslToHex(h, s, l) {
+      s /= 100; l /= 100;
+      const k = (n) => (n + h / 30) % 12;
+      const a = s * Math.min(l, 1 - l);
+      const f = (n) => {
+        const c = l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+        return Math.round(255 * c).toString(16).padStart(2, "0");
+      };
+      return `#${f(0)}${f(8)}${f(4)}`;
+    }
+
+    // Generate a coherent 5-color scheme from a base hue.
+    function schemeFromHue(hue) {
+      const colors = [];
+      // Background: very light, low sat
+      colors.push({ hex: hslToHex(hue, 45, 97), name: ROLE_NAMES[0] });
+      // Surface: white-ish
+      colors.push({ hex: hslToHex(hue, 30, 93), name: ROLE_NAMES[1] });
+      // Primary: strong brand
+      colors.push({ hex: hslToHex(hue, 75, 45), name: ROLE_NAMES[2] });
+      // Accent: complementary-ish (hue + 40), medium
+      colors.push({ hex: hslToHex((hue + 40) % 360, 70, 55), name: ROLE_NAMES[3] });
+      // Text: very dark of the same hue
+      colors.push({ hex: hslToHex(hue, 30, 15), name: ROLE_NAMES[4] });
+      return colors;
+    }
+
+    function luminance(hex) {
+      const c = hex.replace("#", "");
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
+      const f = (v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    }
+    function textOn(hex) {
+      return luminance(hex) > 0.35 ? "#0b1c30" : "#ffffff";
+    }
+
+    function renderDeck(colors) {
+      deck.innerHTML = "";
+      colors.forEach((c) => {
+        const el = document.createElement("button");
+        el.className = "hero-swatch";
+        el.style.background = c.hex;
+        el.style.color = textOn(c.hex);
+        el.setAttribute("role", "listitem");
+        el.setAttribute("aria-label", `Copy ${c.hex} (${c.name})`);
+        el.innerHTML =
+          `<span class="hero-swatch__copy" aria-hidden="true"><span class="material-symbols-outlined">content_copy</span></span>` +
+          `<span class="hero-swatch__role">${c.name}</span>` +
+          `<span><span class="hero-swatch__hex">${c.hex}</span><br><span class="hero-swatch__name">${c.name}</span></span>`;
+        el.addEventListener("click", () => copyText(c.hex, null));
+        deck.appendChild(el);
+      });
+    }
+
+    function applyHue(hue) {
+      hueVal.textContent = hue + "°";
+      renderDeck(schemeFromHue(hue));
+    }
+
+    hueSlider.addEventListener("input", () => applyHue(parseInt(hueSlider.value, 10)));
+    document.getElementById("shuffle-btn").addEventListener("click", () => {
+      const randomHue = Math.floor(Math.random() * 360);
+      hueSlider.value = randomHue;
+      applyHue(randomHue);
+    });
+
+    applyHue(210);
+  </script>
+</body>
+</html>

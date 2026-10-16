@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Gradient Generator — Linear &amp; Radial | Chroma Palette</title>
+  <meta name="description" content="Create linear and radial CSS gradients visually and copy production-ready CSS. Free, runs in your browser.">
+  <link rel="canonical" href="https://chromapalette.com/gradient-generator/">
+  <meta property="og:title" content="CSS Gradient Generator">
+  <meta property="og:description" content="Create linear and radial CSS gradients visually and copy production-ready CSS.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chromapalette.com/gradient-generator/">
+  <meta property="og:site_name" content="Chroma Palette">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2a9d8f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d2a3a" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CSS Gradient Generator",
+    "description": "Create linear and radial CSS gradients visually and copy production-ready CSS.",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://chromapalette.com/" },
+      { "@type": "ListItem", "position": 2, "name": "CSS Gradient Generator", "item": "https://chromapalette.com/gradient-generator/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c.6 0 1-.4 1-1 0-.3-.1-.5-.3-.7-.2-.2-.3-.5-.3-.8 0-.6.4-1 1-1h2a5 5 0 0 0 5-5c0-5.2-4-9.5-8.4-9.5z"/><circle cx="7.5" cy="10.5" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16.5" cy="10" r="1.3"/></svg>
+        </span>
+        Chroma Palette
+      </a>
+      <button class="btn btn--ghost nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span> Menu
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="/color-contrast-checker/">Contrast</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Browse</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › Gradient Generator</nav>
+    <h1>CSS Gradient Generator</h1>
+    <p>Design linear and radial gradients and copy production-ready CSS.</p>
+    <noscript><p>This tool requires JavaScript. Please enable JavaScript to use it.</p></noscript>
+
+    <section class="card" aria-label="Gradient generator tool">
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:1rem;">
+        <div>
+          <label for="type-select">Type</label>
+          <select id="type-select" style="padding:.4rem .6rem;border:1px solid var(--border);border-radius:8px;">
+            <option value="linear" selected>Linear</option>
+            <option value="radial">Radial</option>
+          </select>
+        </div>
+        <div id="angle-wrap">
+          <label for="angle-input">Angle (°)</label>
+          <input type="number" id="angle-input" value="135" min="0" max="360" style="padding:.4rem .6rem;border:1px solid var(--border);border-radius:8px;width:5rem;">
+        </div>
+        <button type="button" class="btn" id="random-btn">Random</button>
+      </div>
+
+      <div id="stops" style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem;"></div>
+      <button type="button" class="btn btn--ghost" id="add-stop">+ Add stop</button>
+
+      <p class="feedback" id="feedback" role="status"></p>
+
+      <div id="preview" style="height:200px;border-radius:12px;border:1px solid var(--border);margin:1rem 0;"></div>
+
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+        <button type="button" class="btn" id="copy-css">Copy CSS</button>
+        <button type="button" class="btn" id="copy-hex">Copy HEX colors</button>
+      </div>
+
+      <h3>Presets</h3>
+      <div id="presets" style="display:flex;gap:.5rem;flex-wrap:wrap;">
+        <button type="button" class="btn btn--ghost" data-preset="linear|135|#667eea,#764ba2">Sunset</button>
+        <button type="button" class="btn btn--ghost" data-preset="linear|90|#2a9d8f,#264653">Ocean</button>
+        <button type="button" class="btn btn--ghost" data-preset="linear|45|#f6d365,#fda085">Citrus</button>
+        <button type="button" class="btn btn--ghost" data-preset="radial|circle|#8e2de2,#4a00e0">Nebula</button>
+        <button type="button" class="btn btn--ghost" data-preset="linear|135|#ff9a9e,#fecfef">Rose</button>
+        <button type="button" class="btn btn--ghost" data-preset="linear|90|#30cfd0,#330867">Deep Sea</button>
+      </div>
+    </section>
+
+    <h2>How gradients work</h2>
+    <p>A CSS gradient interpolates between two or more color stops. Add stops to build richer transitions, and adjust each stop's position (0–100%) to control where the transition happens. The generated CSS is exactly what the preview renders, so you can paste it straight into your stylesheet.</p>
+    <p>For a linear gradient, the angle controls direction. For a radial gradient, the default <code>circle</code> shape centers the transition.</p>
+
+    <h2>Related tools</h2>
+    <div class="related-tools">
+      <a href="/color-palette-generator/">Palette Generator</a>
+      <a href="/color-shades-generator/">Shades Generator</a>
+      <a href="/hex-to-rgb/">HEX / RGB / HSL Converter</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span class="site-footer__brand">Chroma Palette</span>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="/color-contrast-checker/">Contrast Checker</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Palettes</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+      <small>© <span id="year"></span> Chroma Palette. All colors are processed locally in your browser.</small>
+      <span class="site-footer__watermark">by msyahya</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initPage, initCommandPalette, readState, writeState, copyText } from "../assets/js/core/ui.js";
+    import { parseHex, toHex } from "../assets/js/core/color.js";
+
+    initPage("/gradient-generator/");
+    initCommandPalette();
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const typeSelect = document.getElementById("type-select");
+    const angleInput = document.getElementById("angle-input");
+    const angleWrap = document.getElementById("angle-wrap");
+    const stopsEl = document.getElementById("stops");
+    const addStopBtn = document.getElementById("add-stop");
+    const preview = document.getElementById("preview");
+    const feedback = document.getElementById("feedback");
+    const randomBtn = document.getElementById("random-btn");
+
+    let stops = [
+      { color: "#667eea", position: 0 },
+      { color: "#764ba2", position: 100 },
+    ];
+
+    function clampPos(v) {
+      const n = parseFloat(v);
+      if (Number.isNaN(n)) return null;
+      return Math.max(0, Math.min(100, n));
+    }
+
+    function buildCss() {
+      const type = typeSelect.value;
+      const sorted = [...stops].sort((a, b) => a.position - b.position);
+      const stopStr = sorted.map((s) => `${s.color} ${s.position}%`).join(", ");
+      if (type === "linear") {
+        const angle = clampPos(angleInput.value) ?? 135;
+        return `background: linear-gradient(${angle}deg, ${stopStr});`;
+      }
+      return `background: radial-gradient(circle, ${stopStr});`;
+    }
+
+    function render() {
+      // Re-render stop controls.
+      stopsEl.innerHTML = stops.map((s, i) => `
+        <div class="color-pair">
+          <input type="color" value="${s.color}" data-color="${i}" aria-label="Stop ${i + 1} color">
+          <input type="text" value="${s.color}" maxlength="64" data-color-text="${i}" aria-label="Stop ${i + 1} HEX">
+          <input type="number" value="${s.position}" min="0" max="100" step="1" data-pos="${i}" aria-label="Stop ${i + 1} position" style="width:5rem;padding:.4rem .6rem;border:1px solid var(--border);border-radius:8px;">
+          <button type="button" class="btn btn--ghost" data-remove="${i}" aria-label="Remove stop ${i + 1}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+      `).join("");
+
+      stopsEl.querySelectorAll("[data-color]").forEach((el) => {
+        el.addEventListener("input", () => {
+          stops[+el.dataset.color].color = el.value;
+          const txt = stopsEl.querySelector(`[data-color-text="${el.dataset.color}"]`);
+          txt.value = el.value;
+          apply();
+        });
+      });
+      stopsEl.querySelectorAll("[data-color-text]").forEach((el) => {
+        el.addEventListener("input", () => {
+          const p = parseHex(el.value);
+          if (!p) { el.setAttribute("aria-invalid", "true"); return; }
+          el.removeAttribute("aria-invalid");
+          stops[+el.dataset.colorText].color = toHex(p);
+          const color = stopsEl.querySelector(`[data-color="${el.dataset.colorText}"]`);
+          color.value = toHex(p);
+          apply();
+        });
+      });
+      stopsEl.querySelectorAll("[data-pos]").forEach((el) => {
+        el.addEventListener("input", () => {
+          const v = clampPos(el.value);
+          if (v == null) return;
+          stops[+el.dataset.pos].position = v;
+          apply();
+        });
+      });
+      stopsEl.querySelectorAll("[data-remove]").forEach((el) => {
+        el.addEventListener("click", () => {
+          if (stops.length <= 2) { feedback.textContent = "A gradient needs at least 2 stops."; feedback.className = "feedback is-error"; return; }
+          stops.splice(+el.dataset.remove, 1);
+          render();
+        });
+      });
+
+      apply();
+    }
+
+    function apply() {
+      const css = buildCss();
+      preview.style.background = css.replace("background: ", "").replace(/;$/, "");
+      feedback.textContent = "";
+      feedback.className = "feedback";
+      writeState(buildState());
+    }
+
+    function buildState() {
+      const type = typeSelect.value;
+      const angle = clampPos(angleInput.value) ?? 135;
+      const stopStr = stops.map((s) => `${s.color.slice(1).toLowerCase()}:${s.position}`).join(",");
+      const p = { type, stops: stopStr };
+      if (type === "linear") p.angle = String(angle);
+      return p;
+    }
+
+    typeSelect.addEventListener("change", () => {
+      angleWrap.style.display = typeSelect.value === "linear" ? "" : "none";
+      render();
+    });
+    angleInput.addEventListener("input", () => { if (clampPos(angleInput.value) != null) apply(); });
+    addStopBtn.addEventListener("click", () => {
+      if (stops.length >= 6) { feedback.textContent = "Maximum 6 stops."; feedback.className = "feedback is-error"; return; }
+      // Insert at midpoint of the largest gap.
+      const sorted = [...stops].sort((a, b) => a.position - b.position);
+      let best = 0, bestPos = 50;
+      for (let i = 0; i < sorted.length - 1; i++) {
+        const gap = sorted[i + 1].position - sorted[i].position;
+        if (gap > best) { best = gap; bestPos = sorted[i].position + gap / 2; }
+      }
+      stops.push({ color: "#888888", position: Math.round(bestPos) });
+      render();
+    });
+    randomBtn.addEventListener("click", () => {
+      const rand = () => toHex({ r: Math.floor(Math.random() * 256), g: Math.floor(Math.random() * 256), b: Math.floor(Math.random() * 256) });
+      stops = stops.map((s) => ({ ...s, color: rand() }));
+      render();
+    });
+
+    document.getElementById("copy-css").addEventListener("click", () => {
+      copyText(buildCss(), document.getElementById("copy-css"));
+    });
+    document.getElementById("copy-hex").addEventListener("click", () => {
+      copyText(stops.map((s) => s.color).join(", "), document.getElementById("copy-hex"));
+    });
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [type, angle, colors] = btn.dataset.preset.split("|");
+        typeSelect.value = type;
+        angleWrap.style.display = type === "linear" ? "" : "none";
+        if (angle) angleInput.value = angle;
+        const hexes = colors.split(",");
+        stops = hexes.map((h, i) => ({ color: h, position: Math.round((i / (hexes.length - 1)) * 100) }));
+        render();
+      });
+    });
+
+    // Restore from URL.
+    const params = readState();
+    const type = params.get("type");
+    if (type === "linear" || type === "radial") typeSelect.value = type;
+    const angle = params.get("angle");
+    if (angle != null && clampPos(angle) != null) angleInput.value = clampPos(angle);
+    const stopsParam = params.get("stops");
+    if (stopsParam) {
+      const parts = stopsParam.split(",").map((p) => {
+        const [hex, pos] = p.split(":");
+        const c = parseHex(hex);
+        const position = pos != null ? clampPos(pos) : null;
+        if (!c) return null;
+        return { color: toHex(c), position: position ?? 0 };
+      }).filter(Boolean);
+      if (parts.length >= 2) {
+        stops = parts.map((p, i) => ({ ...p, position: p.position ?? Math.round((i / (parts.length - 1)) * 100) }));
+      } else {
+        console.warn(`Invalid URL state: stops=${stopsParam}`);
+      }
+    }
+    angleWrap.style.display = typeSelect.value === "linear" ? "" : "none";
+    render();
+  </script>
+</body>
+</html>

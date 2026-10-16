@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Palettes — Curated 4-Color Combinations | Chroma Palette</title>
+  <meta name="description" content="Browse thousands of hand-curated 4-color palettes. Filter by mood and color, copy HEX in one click, and save favorites to your personal collection — no sign-up needed.">
+  <link rel="canonical" href="https://chromapalette.com/color-palettes/">
+  <meta property="og:title" content="Color Palettes — Curated 4-Color Combinations">
+  <meta property="og:description" content="Browse curated 4-color palettes, filter by mood and color, copy HEX in one click, and save favorites.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chromapalette.com/color-palettes/">
+  <meta property="og:site_name" content="Chroma Palette">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2a9d8f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d2a3a" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Color Palettes",
+    "description": "Curated 4-color palettes for designers and developers.",
+    "url": "https://chromapalette.com/color-palettes/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://chromapalette.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Color Palettes", "item": "https://chromapalette.com/color-palettes/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c.6 0 1-.4 1-1 0-.3-.1-.5-.3-.7-.2-.2-.3-.5-.3-.8 0-.6.4-1 1-1h2a5 5 0 0 0 5-5c0-5.2-4-9.5-8.4-9.5z"/><circle cx="7.5" cy="10.5" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16.5" cy="10" r="1.3"/></svg>
+        </span>
+        Chroma Palette
+      </a>
+      <button class="btn btn--ghost nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span> Menu
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="/color-contrast-checker/">Contrast</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Browse</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › Color Palettes</nav>
+    <h1>Color Palettes</h1>
+    <p>Hand-curated 4-color combinations for your next project. Hover a swatch to reveal its HEX, click to copy, and save your favorites.</p>
+    <noscript><p>Browsing palettes requires JavaScript. Please enable JavaScript to view the gallery.</p></noscript>
+
+    <div class="collection-tabs" role="tablist" aria-label="Palette views">
+      <button type="button" class="collection-tab is-active" role="tab" aria-selected="true" id="tab-browse">Browse</button>
+      <button type="button" class="collection-tab" role="tab" aria-selected="false" id="tab-liked">My Palettes (<span id="liked-count">0</span>)</button>
+    </div>
+
+    <div class="gallery-layout">
+      <aside class="gallery-sidebar" aria-label="Filters">
+        <div id="tag-groups"></div>
+      </aside>
+
+      <div>
+        <div class="gallery-toolbar">
+          <input type="search" id="search-input" placeholder="Search palettes…" aria-label="Search palettes">
+          <select id="sort-select" aria-label="Sort palettes">
+            <option value="popular" selected>Popular</option>
+            <option value="new">New</option>
+            <option value="random">Random</option>
+          </select>
+          <button type="button" class="btn btn--ghost" id="clear-filters" style="display:none;">Clear filters</button>
+        </div>
+
+        <div id="palette-grid" class="palette-grid"></div>
+        <div id="load-more-wrap" style="text-align:center;margin-top:var(--space-6);">
+          <button type="button" class="btn" id="load-more" style="display:none;">Load more</button>
+        </div>
+      </div>
+    </div>
+
+    <section style="margin-top:var(--space-12);">
+      <h2>About these palettes</h2>
+      <p>Each palette is a curated set of four colors arranged from most dominant to lightest accent — the same mental model you'd use for a background, primary UI, accent, and text. Want to build your own? Try the <a href="/color-palette-generator/">Palette Generator</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span class="site-footer__brand">Chroma Palette</span>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="/color-contrast-checker/">Contrast Checker</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Palettes</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+      <small>© <span id="year"></span> Chroma Palette. All colors are processed locally in your browser.</small>
+      <span class="site-footer__watermark">by msyahya</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initPage, initCommandPalette, copyText, announce } from "../assets/js/core/ui.js";
+    import { PALETTES, TAG_GROUPS } from "../assets/js/core/palettes.js";
+    import { getLikedIds, toggleLike, isLiked, filterPalettes, sortPalettes, paletteUrl } from "../assets/js/core/collection.js";
+
+    initPage("/color-palettes/");
+    initCommandPalette();
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const grid = document.getElementById("palette-grid");
+    const searchInput = document.getElementById("search-input");
+    const sortSelect = document.getElementById("sort-select");
+    const clearBtn = document.getElementById("clear-filters");
+    const loadMoreBtn = document.getElementById("load-more");
+    const tagGroupsEl = document.getElementById("tag-groups");
+    const tabBrowse = document.getElementById("tab-browse");
+    const tabLiked = document.getElementById("tab-liked");
+    const likedCountEl = document.getElementById("liked-count");
+
+    let activeTags = new Set();
+    let view = "browse"; // "browse" | "liked"
+    let visibleCount = 24; // batch size for infinite scroll
+    const BATCH = 24;
+
+    const heartSvg = (filled) => filled
+      ? `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.9-10-9.2C.3 8.6 2 5 5.5 5c2 0 3.5 1 4.5 2.5C11 6 12.5 5 14.5 5 18 5 19.7 8.6 22 11.8 19.5 16.1 12 21 12 21z"/></svg>`
+      : `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.9-10-9.2C.3 8.6 2 5 5.5 5c2 0 3.5 1 4.5 2.5C11 6 12.5 5 14.5 5 18 5 19.7 8.6 22 11.8 19.5 16.1 12 21 12 21z"/></svg>`;
+
+    // --- Sidebar tag groups ---
+    function renderTagGroups() {
+      tagGroupsEl.innerHTML = Object.entries(TAG_GROUPS).map(([group, tags]) => `
+        <h2>${group}</h2>
+        <div class="tag-list">
+          ${tags.map((t) => `<button type="button" class="tag-btn ${activeTags.has(t) ? "is-active" : ""}" data-tag="${t}" aria-pressed="${activeTags.has(t)}">${t}</button>`).join("")}
+        </div>
+      `).join("");
+      tagGroupsEl.querySelectorAll("[data-tag]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = btn.dataset.tag;
+          if (activeTags.has(t)) activeTags.delete(t); else activeTags.add(t);
+          visibleCount = BATCH;
+          renderTagGroups();
+          renderGrid();
+        });
+      });
+    }
+
+    function getFiltered() {
+      let list = filterPalettes(PALETTES, [...activeTags]);
+      const q = searchInput.value.trim().toLowerCase();
+      if (q) {
+        list = list.filter((p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.colors.some((c) => c.toLowerCase().includes(q)) ||
+          p.tags.some((t) => t.includes(q))
+        );
+      }
+      list = sortPalettes(list, sortSelect.value);
+      if (view === "liked") {
+        const liked = new Set(getLikedIds());
+        list = list.filter((p) => liked.has(p.id));
+      }
+      return list;
+    }
+
+    function paletteCardHTML(p) {
+      const liked = isLiked(p.id);
+      const stripes = p.colors.map((c, i) => `
+        <button type="button" class="palette-card__stripe" style="background:${c};" data-hex="${c}" aria-label="Copy ${c}" title="Click to copy ${c}">
+          <span class="palette-card__hex">${c}</span>
+        </button>
+      `).join("");
+      return `
+        <article class="palette-card">
+          <div class="palette-card__stripes">${stripes}</div>
+          <div class="palette-card__meta">
+            <a href="${paletteUrl(p.id)}" class="palette-card__name" style="text-decoration:none;">${p.name}</a>
+            <button type="button" class="like-btn ${liked ? "is-liked" : ""}" data-like="${p.id}" aria-pressed="${liked}" aria-label="${liked ? "Remove" : "Save"} ${p.name} to favorites">
+              ${heartSvg(liked)} <span data-like-count>${p.likes + (liked ? 1 : 0)}</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderGrid() {
+      const list = getFiltered();
+      const visible = list.slice(0, visibleCount);
+      grid.innerHTML = visible.map(paletteCardHTML).join("");
+
+      // Wire like buttons
+      grid.querySelectorAll("[data-like]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const id = btn.dataset.like;
+          const nowLiked = toggleLike(id);
+          btn.classList.toggle("is-liked", nowLiked);
+          btn.setAttribute("aria-pressed", String(nowLiked));
+          btn.innerHTML = `${heartSvg(nowLiked)} <span data-like-count>${(getLikedIds().includes(id) ? 1 : 0) + (PALETTES.find(p => p.id === id)?.likes ?? 0)}</span>`;
+          announce(nowLiked ? "Saved to favorites" : "Removed from favorites");
+          updateLikedCount();
+          if (view === "liked") renderGrid(); // re-render to drop unliked item
+        });
+      });
+
+      // Wire copy on stripe click (single click copies HEX per Color Hunt).
+      // Uses copyText(hex, el) so the HEX label flips to "Copied!" visibly.
+      grid.querySelectorAll(".palette-card__stripe").forEach((stripe) => {
+        stripe.addEventListener("click", async () => {
+          const hex = stripe.dataset.hex;
+          const label = stripe.querySelector(".palette-card__hex");
+          const original = label.textContent;
+          const ok = await copyText(hex);
+          if (ok) {
+            label.textContent = "Copied!";
+            label.classList.add("is-copied");
+            announce(`Copied ${hex}`);
+            setTimeout(() => {
+              label.textContent = original;
+              label.classList.remove("is-copied");
+            }, 1200);
+          }
+        });
+      });
+
+      // Show/hide load more
+      const remaining = list.length - visible.length;
+      loadMoreBtn.style.display = remaining > 0 ? "" : "none";
+
+      // Empty state
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="gallery-empty"><p>No palettes match your filters.</p></div>`;
+        loadMoreBtn.style.display = "none";
+      }
+    }
+
+    function updateLikedCount() {
+      likedCountEl.textContent = String(getLikedIds().length);
+    }
+
+    function switchView(v) {
+      view = v;
+      visibleCount = BATCH;
+      tabBrowse.classList.toggle("is-active", v === "browse");
+      tabLiked.classList.toggle("is-active", v === "liked");
+      tabBrowse.setAttribute("aria-selected", String(v === "browse"));
+      tabLiked.setAttribute("aria-selected", String(v === "liked"));
+      renderGrid();
+    }
+
+    tabBrowse.addEventListener("click", () => switchView("browse"));
+    tabLiked.addEventListener("click", () => switchView("liked"));
+
+    searchInput.addEventListener("input", () => { visibleCount = BATCH; renderGrid(); });
+    sortSelect.addEventListener("change", () => { visibleCount = BATCH; renderGrid(); });
+    loadMoreBtn.addEventListener("click", () => { visibleCount += BATCH; renderGrid(); });
+    clearBtn.addEventListener("click", () => {
+      activeTags.clear();
+      searchInput.value = "";
+      visibleCount = BATCH;
+      renderTagGroups();
+      renderGrid();
+      updateClearBtn();
+    });
+
+    // Show clear button when any filter active
+    function updateClearBtn() {
+      const hasFilters = activeTags.size > 0 || searchInput.value.trim() !== "";
+      clearBtn.style.display = hasFilters ? "" : "none";
+    }
+    searchInput.addEventListener("input", updateClearBtn);
+
+    // Initial render
+    renderTagGroups();
+    updateLikedCount();
+    updateClearBtn();
+    renderGrid();
+  </script>
+</body>
+</html>

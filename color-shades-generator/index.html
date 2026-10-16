@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Shades Generator — Tints, Shades &amp; CSS Variables | Chroma Palette</title>
+  <meta name="description" content="Generate a tint and shade ramp from any base color, ready to copy as HEX or CSS variables. Free, runs in your browser.">
+  <link rel="canonical" href="https://chromapalette.com/color-shades-generator/">
+  <meta property="og:title" content="Color Shades Generator">
+  <meta property="og:description" content="Generate a tint and shade ramp from any base color, ready as CSS variables.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chromapalette.com/color-shades-generator/">
+  <meta property="og:site_name" content="Chroma Palette">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2a9d8f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d2a3a" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Color Shades Generator",
+    "description": "Generate a tint and shade ramp from any base color, ready as CSS variables.",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://chromapalette.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Color Shades Generator", "item": "https://chromapalette.com/color-shades-generator/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c.6 0 1-.4 1-1 0-.3-.1-.5-.3-.7-.2-.2-.3-.5-.3-.8 0-.6.4-1 1-1h2a5 5 0 0 0 5-5c0-5.2-4-9.5-8.4-9.5z"/><circle cx="7.5" cy="10.5" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16.5" cy="10" r="1.3"/></svg>
+        </span>
+        Chroma Palette
+      </a>
+      <button class="btn btn--ghost nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span> Menu
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="/color-contrast-checker/">Contrast</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Browse</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › Shades Generator</nav>
+    <h1>Color Shades Generator</h1>
+    <p>Create a lighter/darker scale from one base color.</p>
+    <noscript><p>This tool requires JavaScript. Please enable JavaScript to use it.</p></noscript>
+
+    <section class="card" aria-label="Shades generator tool">
+      <div class="color-pair" style="margin-bottom:1rem;">
+        <label for="base-picker">Base color</label>
+        <input type="color" id="base-picker" value="#2a9d8f">
+        <input type="text" id="base-input" value="#2a9d8f" maxlength="64" autocomplete="off">
+      </div>
+
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+        <div>
+          <label for="mode-select">Mode</label>
+          <select id="mode-select" style="padding:.4rem .6rem;border:1px solid var(--border);border-radius:8px;">
+            <option value="mix">Tints &amp; shades (mix)</option>
+            <option value="lightness">Lightness steps (HSL)</option>
+          </select>
+        </div>
+        <div>
+          <label for="steps-select">Steps</label>
+          <select id="steps-select" style="padding:.4rem .6rem;border:1px solid var(--border);border-radius:8px;">
+            <option value="5">5</option>
+            <option value="9">9</option>
+            <option value="11" selected>11</option>
+          </select>
+        </div>
+        <div>
+          <label for="prefix-input">Variable prefix</label>
+          <input type="text" id="prefix-input" value="brand" maxlength="24" placeholder="brand" style="padding:.4rem .6rem;border:1px solid var(--border);border-radius:8px;width:8rem;">
+        </div>
+      </div>
+
+      <p class="feedback" id="feedback" role="status"></p>
+
+      <div id="shades-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.75rem;"></div>
+
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
+        <button type="button" class="btn" id="copy-all-hex">Copy all HEX</button>
+        <button type="button" class="btn" id="copy-css">Copy as CSS variables</button>
+        <button type="button" class="btn" id="copy-json">Copy as JSON</button>
+      </div>
+    </section>
+
+    <h2>How shades work</h2>
+    <p><strong>Tints &amp; shades</strong> mix your base color with white (lighter) and black (darker), which preserves the hue and produces a natural, perceptual scale. <strong>Lightness steps</strong> instead vary the HSL lightness directly, which is simpler but can shift the perceived saturation.</p>
+    <p>Use a consistent prefix (like <code>brand</code>) to generate CSS variables such as <code>--brand-50</code> through <code>--brand-950</code> that drop straight into your design system.</p>
+
+    <h2>Related tools</h2>
+    <div class="related-tools">
+      <a href="/color-contrast-checker/">Contrast Checker</a>
+      <a href="/hex-to-rgb/">HEX / RGB / HSL Converter</a>
+      <a href="/color-palette-generator/">Palette Generator</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span class="site-footer__brand">Chroma Palette</span>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="/color-contrast-checker/">Contrast Checker</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Palettes</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+      <small>© <span id="year"></span> Chroma Palette. All colors are processed locally in your browser.</small>
+      <span class="site-footer__watermark">by msyahya</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initPage, initCommandPalette, readState, writeState, copyText, announce } from "../assets/js/core/ui.js";
+    import { parseHex, toHex, mix, readableTextColor, rgbToHsl, hslToRgb } from "../assets/js/core/color.js";
+
+    initPage("/color-shades-generator/");
+    initCommandPalette();
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const basePicker = document.getElementById("base-picker");
+    const baseInput = document.getElementById("base-input");
+    const modeSelect = document.getElementById("mode-select");
+    const stepsSelect = document.getElementById("steps-select");
+    const prefixInput = document.getElementById("prefix-input");
+    const list = document.getElementById("shades-list");
+    const feedback = document.getElementById("feedback");
+
+    const LABELS = {
+      5: ["50", "300", "500", "700", "900"],
+      9: ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"].slice(0, 9),
+      11: ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"],
+    };
+
+    function sanitizePrefix(s) {
+      return s.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24) || "brand";
+    }
+
+    function generateShades(base, mode, steps) {
+      const out = [];
+      const n = steps;
+      if (mode === "lightness") {
+        const { h, s } = rgbToHsl(base);
+        // From light (0) to dark (n-1): lightness 95 -> 8.
+        for (let i = 0; i < n; i++) {
+          const t = n === 1 ? 0 : i / (n - 1);
+          const l = 95 - t * 87;
+          out.push(hslToRgb({ h, s, l }));
+        }
+      } else {
+        // Mix with white/black. Middle index = base color (closest).
+        const mid = Math.floor((n - 1) / 2);
+        for (let i = 0; i < n; i++) {
+          if (i === mid) { out.push(base); continue; }
+          if (i < mid) {
+            const t = 1 - i / mid; // 1 at i=0 (white), 0 at i=mid
+            out.push(mix({ r: 255, g: 255, b: 255 }, base, t));
+          } else {
+            const t = (i - mid) / (n - 1 - mid); // 0 at mid, 1 at last (black)
+            out.push(mix(base, { r: 0, g: 0, b: 0 }, t));
+          }
+        }
+      }
+      return out;
+    }
+
+    let current = [];
+
+    function render() {
+      const base = parseHex(baseInput.value);
+      if (!base) {
+        feedback.textContent = "Enter a valid HEX color (e.g. #2a9d8f).";
+        feedback.className = "feedback is-error";
+        return;
+      }
+      feedback.textContent = "";
+      feedback.className = "feedback";
+
+      const mode = modeSelect.value;
+      const steps = parseInt(stepsSelect.value, 10);
+      const prefix = sanitizePrefix(prefixInput.value);
+      const labels = LABELS[steps];
+      const colors = generateShades(base, mode, steps);
+      current = colors.map((c, i) => ({ label: labels[i], hex: toHex(c), c }));
+
+      const mid = Math.floor((steps - 1) / 2);
+      list.innerHTML = current.map((item, i) => {
+        const text = readableTextColor(item.c);
+        const badge = i === mid ? `<span class="swatch__label" style="background:${item.hex};color:${text};border:1px solid ${text};font-weight:700;">Base</span>` : "";
+        return `<div class="swatch">
+          <div class="swatch__color" style="background:${item.hex};color:${text};">
+            <span class="swatch__label" style="color:${text};">${item.hex}</span>
+          </div>
+          <div class="swatch__body">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${item.label}</strong>
+              <button type="button" class="btn btn--ghost" data-hex="${item.hex}" data-label="copy">Copy</button>
+            </div>
+            ${badge}
+          </div>
+        </div>`;
+      }).join("");
+
+      list.querySelectorAll("[data-hex]").forEach((btn) => {
+        btn.addEventListener("click", () => copyText(btn.dataset.hex, btn));
+      });
+
+      writeState({ base: baseInput.value.slice(1).toLowerCase(), mode, steps: String(steps), prefix });
+    }
+
+    baseInput.addEventListener("input", render);
+    basePicker.addEventListener("input", () => { baseInput.value = basePicker.value; render(); });
+    modeSelect.addEventListener("change", render);
+    stepsSelect.addEventListener("change", render);
+    prefixInput.addEventListener("input", render);
+
+    document.getElementById("copy-all-hex").addEventListener("click", () => {
+      copyText(current.map((x) => x.hex).join(", "), document.getElementById("copy-all-hex"));
+    });
+    document.getElementById("copy-css").addEventListener("click", () => {
+      const prefix = sanitizePrefix(prefixInput.value);
+      const css = current.map((x) => `--${prefix}-${x.label}: ${x.hex};`).join("\n");
+      copyText(css, document.getElementById("copy-css"));
+    });
+    document.getElementById("copy-json").addEventListener("click", () => {
+      const prefix = sanitizePrefix(prefixInput.value);
+      const obj = {};
+      current.forEach((x) => { obj[`${prefix}-${x.label}`] = x.hex; });
+      copyText(JSON.stringify(obj, null, 2), document.getElementById("copy-json"));
+    });
+
+    // Restore from URL.
+    const params = readState();
+    const base = params.get("base");
+    if (base && parseHex(base)) { baseInput.value = toHex(parseHex(base)); basePicker.value = baseInput.value; }
+    else if (base) console.warn(`Invalid URL state: base=${base}`);
+    const mode = params.get("mode");
+    if (mode === "mix" || mode === "lightness") modeSelect.value = mode;
+    const steps = params.get("steps");
+    if (["5", "9", "11"].includes(steps)) stepsSelect.value = steps;
+    const prefix = params.get("prefix");
+    if (prefix) prefixInput.value = sanitizePrefix(prefix);
+
+    render();
+  </script>
+</body>
+</html>

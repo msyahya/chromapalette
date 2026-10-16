@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Color Engine Tests</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    .pass { color: #067647; } .fail { color: #b42318; }
+    pre { background: #f6f7f9; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Color Engine Tests</h1>
+  <p>Open the browser console for the same output. Results render below.</p>
+  <div id="results"></div>
+  <script type="module">
+    import {
+      parseHex, isValidHex, toHex, rgbToHsl, hslToRgb,
+      parseRgbString, parseHslString, contrastRatio,
+      readableTextColor, mix, colorDistance,
+    } from "../assets/js/core/color.js";
+
+    const out = document.getElementById("results");
+    let pass = 0, fail = 0;
+    const failures = [];
+
+    function check(name, actual, expected) {
+      const a = JSON.stringify(actual), e = JSON.stringify(expected);
+      if (a === e) pass++; else { fail++; failures.push(`${name}: got ${a}, expected ${e}`); }
+    }
+    function approx(name, actual, expected, eps = 0.001) {
+      if (Math.abs(actual - expected) <= eps) pass++; else { fail++; failures.push(`${name}: got ${actual}, expected ${expected}`); }
+    }
+
+    check("parseHex #abc", parseHex("#abc"), { r: 170, g: 187, b: 204 });
+    check("parseHex invalid", parseHex("zzz"), null);
+    check("toHex", toHex({ r: 38, g: 70, b: 83 }), "#264653");
+    check("isValidHex", isValidHex("#fff"), true);
+
+    for (const c of [
+      { r: 0, g: 0, b: 0 }, { r: 255, g: 255, b: 255 },
+      { r: 128, g: 128, b: 128 }, { r: 255, g: 0, b: 0 }, { r: 38, g: 70, b: 83 },
+    ]) {
+      const back = hslToRgb(rgbToHsl(c));
+      check(`round-trip ${toHex(c)}`, Math.abs(back.r - c.r) <= 1 && Math.abs(back.g - c.g) <= 1 && Math.abs(back.b - c.b) <= 1, true);
+    }
+
+    check("parseRgbString", parseRgbString("rgb(38, 70, 83)"), { r: 38, g: 70, b: 83 });
+    check("parseHslString", parseHslString("hsl(193, 37%, 24%)"), { h: 193, s: 37, l: 24 });
+    approx("contrast black/white", contrastRatio({ r: 0, g: 0, b: 0 }, { r: 255, g: 255, b: 255 }), 21, 0.01);
+    check("contrast NaN -> null", contrastRatio(null, { r: 255, g: 255, b: 255 }), null);
+    check("readableTextColor white", readableTextColor({ r: 255, g: 255, b: 255 }), "#000000");
+    check("mix", mix({ r: 0, g: 0, b: 0 }, { r: 255, g: 255, b: 255 }, 0.5), { r: 128, g: 128, b: 128 });
+    check("colorDistance identical", Math.round(colorDistance({ r: 0, g: 0, b: 0 }, { r: 0, g: 0, b: 0 })), 0);
+
+    const html = `<p class="${fail ? "fail" : "pass"}">${pass} passed, ${fail} failed</p>` +
+      (failures.length ? `<pre class="fail">${failures.join("\n")}</pre>` : `<p class="pass">All tests passed.</p>`);
+    out.innerHTML = html;
+    console.log(`${pass} passed, ${fail} failed`, failures);
+  </script>
+</body>
+</html>
