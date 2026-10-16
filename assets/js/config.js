@@ -2,7 +2,7 @@
 // Keep this small and free of user data — it is loaded by every page.
 export const SITE = {
   name: "Chroma Palette",
-  domain: "chromapalette.com",
+  domain: "www.chromapalette.com",
   description:
     "Free, client-side color tools for designers: contrast checker, converter, shades, palette, and gradient generators.",
 };
