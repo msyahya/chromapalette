@@ -1,4 +1,4 @@
-# Design Brief — "Color Tools for Designers" (Web App)
+# Design Brief — "Chroma Palette" (Web App)
 
 ## Ringkasan Produk
 
@@ -58,7 +58,7 @@ Token saat ini (CSS custom properties):
 ## Yang Saya Butuhkan dari Anda (AI Agent)
 
 1. **Polish visual** design system (typography pairing, spacing, komponen swatch/button/card) — tetap jaga fungsionalitas.
-2. **Logo/wordmark** SVG untuk brand "Color Tools for Designers".
+2. **Logo/wordmark** SVG untuk brand "Chroma Palette".
 3. **Favicon & OG image** (`og-default.png`, `apple-touch-icon.png`).
 4. **Halaman homepage** yang menarik (hero + grid tool cards).
 5. Saran **micro-interactions** (hover, copy feedback, lock toggle) yang halus dan accessible.
