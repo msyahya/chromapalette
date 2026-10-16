@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# Auto-deploy verification commit
 Sitemap: https://chromapalette.com/sitemap.xml
