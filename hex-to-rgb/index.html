@@ -12,6 +12,9 @@
   <meta property="og:url" content="https://www.chromapalette.com/hex-to-rgb/">
   <meta property="og:site_name" content="Chroma Palette">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <meta name="twitter:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <meta name="theme-color" content="#2a9d8f" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1d2a3a" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,6 +44,54 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a HEX color code?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A HEX color code is a 6-digit hexadecimal value (e.g. #264653) that represents a color in RGB space. Each pair of digits encodes one channel — Red, Green, and Blue — with values from 00 (0) to FF (255). HEX codes are the most common format in CSS and HTML and are widely supported by all design tools."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between RGB and RGBA?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RGB defines a color using three channels — Red, Green, and Blue — each ranging from 0 to 255. RGBA adds a fourth channel, Alpha, which controls opacity: 0 is fully transparent and 1 is fully opaque. Use rgba() in CSS whenever you need semi-transparent colors, such as overlays or shadows."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why use HSL instead of RGB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "HSL (Hue, Saturation, Lightness) is more intuitive for designers because its three properties map directly to how humans perceive color. Hue selects the color (0–360°), Saturation controls intensity, and Lightness controls brightness. This makes it easy to create consistent tints and shades by only changing the Lightness value without touching the Hue or Saturation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I convert HEX to RGB manually?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Split the 6-digit HEX code into three 2-digit pairs and convert each from base-16 to base-10. For example, #264653 splits into 26, 46, and 53. Converting: 26₁₆ = 38, 46₁₆ = 70, 53₁₆ = 83, giving rgb(38, 70, 83). You can use this converter to do it instantly without any math."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this converter support 3-digit shorthand HEX (#FFF)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The converter fully supports 3-digit shorthand HEX codes such as #FFF or #abc. Each digit is automatically expanded into its 2-digit equivalent (#FFF becomes #FFFFFF, #abc becomes #aabbcc) before conversion, so the output is always precise."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -62,6 +113,7 @@
         <a href="/color-palette-generator/">Palette</a>
         <a href="/gradient-generator/">Gradient</a>
         <a href="/color-palettes/">Browse</a>
+        <a href="/blog/">Blog</a>
       </nav>
     </div>
   </header>
@@ -113,6 +165,129 @@
     </div>
   </main>
 
+  <section class="page-content" aria-label="About this tool">
+    <h2>HEX, RGB, and HSL — Understanding Color Formats</h2>
+
+    <p>
+      Every color on screen is encoded as a combination of Red, Green, and Blue light, but the <em>way</em> that
+      combination is written down differs between formats. The most familiar is <strong>HEX</strong> — a compact
+      6-character code like <code>#264653</code> where each pair of digits represents one channel in base-16.
+      Values run from <code>00</code> (0 in decimal) to <code>FF</code> (255), making HEX the go-to format for
+      CSS stylesheets and design tokens. A shorthand 3-digit form (<code>#RGB</code>, e.g. <code>#FFF</code>)
+      is also valid and expands automatically to 6 digits.
+    </p>
+
+    <p>
+      <strong>RGB</strong> expresses the same information in plain decimal: <code>rgb(38, 70, 83)</code>.
+      Because JavaScript, the Canvas API, and most image-editing libraries all work with numeric values,
+      RGB is the most convenient format for programmatic color manipulation. Adding a fourth channel gives
+      you <code>rgba()</code>, where the Alpha value (0–1) controls transparency — essential for overlays,
+      shadows, and glassmorphism effects.
+    </p>
+
+    <p>
+      <strong>HSL</strong> — Hue, Saturation, Lightness — describes color the way designers think about it.
+      Hue is a degree on the color wheel (0–360°), Saturation controls how vivid the color is (0 % = grey,
+      100 % = fully saturated), and Lightness sets brightness (0 % = black, 100 % = white). The big advantage:
+      you can generate an entire range of <a href="/color-shades-generator/">tints and shades</a> by varying
+      only the Lightness value, keeping the hue and saturation locked. This makes HSL ideal for design systems
+      and accessibility work — pair it with the <a href="/color-contrast-checker/">contrast checker</a> to
+      ensure your palette meets WCAG guidelines.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Format</th>
+          <th>Example</th>
+          <th>Range</th>
+          <th>Best For</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>HEX</td>
+          <td><code>#264653</code></td>
+          <td><code>00</code>–<code>FF</code> per channel</td>
+          <td>CSS, HTML, design tokens, color pickers</td>
+        </tr>
+        <tr>
+          <td>RGB</td>
+          <td><code>rgb(38, 70, 83)</code></td>
+          <td>0–255 per channel</td>
+          <td>JavaScript, Canvas API, image processing</td>
+        </tr>
+        <tr>
+          <td>RGBA</td>
+          <td><code>rgba(38, 70, 83, 0.8)</code></td>
+          <td>0–255 + alpha 0–1</td>
+          <td>Transparency, overlays, shadows</td>
+        </tr>
+        <tr>
+          <td>HSL</td>
+          <td><code>hsl(193, 37%, 24%)</code></td>
+          <td>0–360° / 0–100% / 0–100%</td>
+          <td>Shades, tints, design systems, theming</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section class="faq" aria-label="Frequently asked questions">
+      <h3>Frequently Asked Questions</h3>
+
+      <details>
+        <summary>What is a HEX color code?</summary>
+        <p>
+          A HEX color code is a 6-digit hexadecimal value (e.g. <code>#264653</code>) that encodes a color
+          in RGB space. Each consecutive pair of digits represents one color channel — Red, Green, and Blue —
+          with values ranging from <code>00</code> (0) to <code>FF</code> (255). HEX is the standard format
+          for CSS and HTML and is recognised by virtually every design tool.
+        </p>
+      </details>
+
+      <details>
+        <summary>What is the difference between RGB and RGBA?</summary>
+        <p>
+          RGB defines a color with three numeric channels — Red, Green, and Blue — each from 0 to 255.
+          RGBA adds a fourth <strong>Alpha</strong> channel that controls opacity: <code>0</code> is fully
+          transparent and <code>1</code> is fully opaque. Use <code>rgba()</code> in CSS whenever you need
+          semi-transparent colors, such as card overlays or drop shadows.
+        </p>
+      </details>
+
+      <details>
+        <summary>Why use HSL instead of RGB?</summary>
+        <p>
+          HSL maps directly to how humans perceive color. Adjusting Lightness alone lets you create
+          accessible tints and shades without changing the hue — something that requires recalculating all
+          three channels in RGB. This makes HSL the preferred format when building design systems or
+          generating color scales. Try the <a href="/color-shades-generator/">Shades Generator</a> to see
+          it in action.
+        </p>
+      </details>
+
+      <details>
+        <summary>How do I convert HEX to RGB manually?</summary>
+        <p>
+          Split the 6-digit HEX string into three 2-character pairs and convert each from base-16 to
+          base-10. For <code>#264653</code>: <code>26</code>₁₆ = <strong>38</strong>,
+          <code>46</code>₁₆ = <strong>70</strong>, <code>53</code>₁₆ = <strong>83</strong> → 
+          <code>rgb(38, 70, 83)</code>. This tool does it instantly — just paste the HEX value into the
+          HEX field and the RGB field updates automatically.
+        </p>
+      </details>
+
+      <details>
+        <summary>Does this converter support 3-digit shorthand HEX (#FFF)?</summary>
+        <p>
+          Yes. Enter any 3-digit shorthand like <code>#FFF</code> or <code>#abc</code> and the converter
+          automatically expands it to its 6-digit form (<code>#FFFFFF</code> / <code>#aabbcc</code>) before
+          converting. The output fields will always show the full, precise values.
+        </p>
+      </details>
+    </section>
+  </section>
+
   <footer class="site-footer">
     <div class="site-footer__inner">
       <span class="site-footer__brand">Chroma Palette</span>
@@ -123,6 +298,7 @@
         <a href="/color-palette-generator/">Palette</a>
         <a href="/gradient-generator/">Gradient</a>
         <a href="/color-palettes/">Palettes</a>
+        <a href="/blog/">Blog</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
         <a href="/privacy-policy/">Privacy Policy</a>

@@ -12,6 +12,9 @@
   <meta property="og:url" content="https://www.chromapalette.com/color-palette-generator/">
   <meta property="og:site_name" content="Chroma Palette">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <meta name="twitter:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <meta name="theme-color" content="#2a9d8f" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1d2a3a" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,6 +44,54 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is color harmony?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Color harmony refers to the aesthetically pleasing arrangement of colors based on their relationships on the color wheel. Harmonious combinations — like complementary, analogous, or triadic schemes — feel balanced and intentional because they follow predictable hue relationships rooted in color theory."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between complementary and analogous colors?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Complementary colors sit directly opposite each other on the color wheel (e.g., blue and orange), creating strong contrast that makes each color appear more vivid. Analogous colors are adjacent on the wheel (e.g., yellow, yellow-green, green), producing a softer, cohesive look with minimal visual tension."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many colors should a UI color palette have?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most UI color palettes work best with 4–6 purposeful colors: a primary brand color, a secondary accent, a neutral (for backgrounds and text), and one or two semantic colors for states like error or success. More colors increase cognitive load and are harder to keep consistent across a product."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I lock a color and generate the rest?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click the lock icon on any swatch to freeze that color in place. When you click Generate again, locked colors stay exactly as they are while the remaining swatches are regenerated around them, keeping your base hue as a reference for new colors."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I check if my palette is accessible?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "After generating your palette, copy any color pair (e.g., text color and background color) and paste them into the Chroma Palette Color Contrast Checker at /color-contrast-checker/. It will calculate the WCAG contrast ratio and tell you whether the combination meets AA or AAA accessibility standards."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -62,6 +113,7 @@
         <a href="/color-palette-generator/">Palette</a>
         <a href="/gradient-generator/">Gradient</a>
         <a href="/color-palettes/">Browse</a>
+        <a href="/blog/">Blog</a>
       </nav>
     </div>
   </header>
@@ -108,6 +160,83 @@
     </div>
   </main>
 
+  <section class="page-content" aria-label="About this tool">
+    <h2>Color Harmony — How to Build a Beautiful Palette</h2>
+
+    <p>Every memorable color palette starts with an understanding of the <strong>color wheel</strong> and the three properties that define any hue: <strong>hue</strong> (the pure color angle, 0–360°), <strong>saturation</strong> (intensity from gray to vivid), and <strong>lightness</strong> (brightness from black to white). When you adjust these three values in intentional ways, you move from random swatches to a palette that feels designed. The generator varies saturation between 35–85% and lightness between 20–85% to ensure every color is both vibrant enough to use and readable enough to read over.</p>
+
+    <p>Color harmony describes a specific relationship between hues on the wheel. <strong>Complementary</strong> schemes pair hues 180° apart — think deep teal and burnt orange — producing high contrast and visual energy, ideal for call-to-action buttons against backgrounds. <strong>Analogous</strong> schemes draw from neighboring hues (within ~30–60°), giving a calm, cohesive look perfect for illustrations, dashboards, or landing-page sections that should feel unified. <strong>Triadic</strong> schemes space three hues evenly at 120° intervals for vibrant yet balanced results; <strong>tetradic</strong> and <strong>split-complementary</strong> schemes add a fourth hue to maximise variety while keeping one dominant color anchoring the composition.</p>
+
+    <p>The <strong>lock feature</strong> is designed for real-world iteration: if you land on a brand color or a background shade you love, click its lock icon and hit Generate again — the generator will keep that color exact while building harmonious companions around it. For any palette you plan to use in a product or website, always verify text-on-background pairs with the <a href="/color-contrast-checker/">Color Contrast Checker</a> to meet WCAG 2.1 AA (4.5:1 for normal text) requirements. You can also explore tonal ranges for each swatch using the <a href="/color-shades-generator/">Color Shades Generator</a>.</p>
+
+    <table>
+      <caption>Common Color Harmony Types</caption>
+      <thead>
+        <tr>
+          <th scope="col">Harmony Type</th>
+          <th scope="col">Description</th>
+          <th scope="col">Best For</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Complementary</strong></td>
+          <td>Two hues directly opposite on the wheel (180° apart)</td>
+          <td>High-contrast UI accents, CTAs, logos</td>
+        </tr>
+        <tr>
+          <td><strong>Analogous</strong></td>
+          <td>Three or more adjacent hues (within ~60°)</td>
+          <td>Calm, cohesive illustrations and backgrounds</td>
+        </tr>
+        <tr>
+          <td><strong>Triadic</strong></td>
+          <td>Three hues equally spaced at 120° intervals</td>
+          <td>Vibrant, balanced palettes with variety</td>
+        </tr>
+        <tr>
+          <td><strong>Split-Complementary</strong></td>
+          <td>One base hue + two hues flanking its complement</td>
+          <td>High contrast with more nuance than complementary</td>
+        </tr>
+        <tr>
+          <td><strong>Tetradic (Square)</strong></td>
+          <td>Four hues spaced evenly at 90° intervals</td>
+          <td>Rich, complex palettes for editorial or illustration</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section class="faq" aria-label="Frequently asked questions">
+      <h3>Frequently Asked Questions</h3>
+
+      <details>
+        <summary>What is color harmony?</summary>
+        <p>Color harmony refers to the aesthetically pleasing arrangement of colors based on their relationships on the color wheel. Harmonious combinations — like complementary, analogous, or triadic schemes — feel balanced and intentional because they follow predictable hue relationships rooted in color theory. A well-chosen palette guides a viewer's eye and communicates mood without needing words.</p>
+      </details>
+
+      <details>
+        <summary>What is the difference between complementary and analogous colors?</summary>
+        <p>Complementary colors sit directly opposite each other on the color wheel (e.g., blue and orange), creating strong contrast that makes each color appear more vivid. Analogous colors are adjacent on the wheel (e.g., yellow, yellow-green, green), producing a softer, cohesive look with minimal visual tension. Use complementary pairs when you need contrast to draw attention; choose analogous when you want the palette to recede harmoniously into the background.</p>
+      </details>
+
+      <details>
+        <summary>How many colors should a UI color palette have?</summary>
+        <p>Most UI color palettes work best with <strong>4–6 purposeful colors</strong>: a primary brand color, a secondary accent, a neutral (for backgrounds and text), and one or two semantic colors for states like error or success. Generating 5 swatches in this tool gives you a solid starting point. More colors increase cognitive load and are harder to keep consistent across a product — use the <a href="/color-shades-generator/">Shades Generator</a> to expand a single hue into a full tonal scale instead of adding entirely new hues.</p>
+      </details>
+
+      <details>
+        <summary>Can I lock a color and generate the rest?</summary>
+        <p>Yes. Click the <strong>lock icon</strong> on any swatch to freeze that color in place. When you click Generate again, locked colors stay exactly as they are while the remaining swatches are regenerated around them, keeping your base hue as a reference for new colors. You can lock multiple swatches simultaneously and share the resulting palette via the URL — state is encoded in the address bar automatically.</p>
+      </details>
+
+      <details>
+        <summary>How do I check if my palette is accessible?</summary>
+        <p>After generating your palette, copy any text-on-background color pair and paste both hex values into the <a href="/color-contrast-checker/">Color Contrast Checker</a>. It will calculate the WCAG 2.1 contrast ratio and flag whether the pair meets AA (4.5:1 for normal text, 3:1 for large text) or AAA (7:1) standards. Remember: never rely on color alone to convey meaning — pair it with labels, icons, or patterns to support colorblind users.</p>
+      </details>
+    </section>
+  </section>
+
   <footer class="site-footer">
     <div class="site-footer__inner">
       <span class="site-footer__brand">Chroma Palette</span>
@@ -118,6 +247,7 @@
         <a href="/color-palette-generator/">Palette</a>
         <a href="/gradient-generator/">Gradient</a>
         <a href="/color-palettes/">Palettes</a>
+        <a href="/blog/">Blog</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
         <a href="/privacy-policy/">Privacy Policy</a>

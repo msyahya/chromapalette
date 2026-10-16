@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Gradients: Linear vs Radial — A Complete Guide with Examples | Chroma Palette Blog</title>
+  <meta name="description" content="Master linear-gradient() and radial-gradient() in CSS. Learn syntax, angles, color stops, midpoint hints, and practical tips for clean, accessible web gradients.">
+  <link rel="canonical" href="https://www.chromapalette.com/blog/css-gradients-linear-vs-radial/">
+  <meta property="og:title" content="CSS Gradients: Linear vs Radial — A Complete Guide with Examples">
+  <meta property="og:description" content="Master linear-gradient() and radial-gradient() in CSS. Learn syntax, angles, color stops, midpoint hints, and practical tips for clean, accessible web gradients.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.chromapalette.com/blog/css-gradients-linear-vs-radial/">
+  <meta property="og:site_name" content="Chroma Palette">
+  <meta property="og:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#2a9d8f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d2a3a" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "CSS Gradients: Linear vs Radial — A Complete Guide with Examples",
+    "description": "Master linear-gradient() and radial-gradient() in CSS. Learn syntax, angles, color stops, midpoint hints, and practical tips for clean, accessible web gradients.",
+    "author": {
+      "@type": "Organization",
+      "name": "Chroma Palette",
+      "url": "https://www.chromapalette.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Chroma Palette",
+      "url": "https://www.chromapalette.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.chromapalette.com/assets/img/og-default.png"
+      }
+    },
+    "datePublished": "2026-10-16",
+    "dateModified": "2026-10-16",
+    "mainEntityOfPage": "https://www.chromapalette.com/blog/css-gradients-linear-vs-radial/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.chromapalette.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://www.chromapalette.com/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "CSS Gradients: Linear vs Radial — A Complete Guide with Examples",
+        "item": "https://www.chromapalette.com/blog/css-gradients-linear-vs-radial/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c.6 0 1-.4 1-1 0-.3-.1-.5-.3-.7-.2-.2-.3-.5-.3-.8 0-.6.4-1 1-1h2a5 5 0 0 0 5-5c0-5.2-4-9.5-8.4-9.5z"/><circle cx="7.5" cy="10.5" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16.5" cy="10" r="1.3"/></svg>
+        </span>
+        Chroma Palette
+      </a>
+      <button class="btn btn--ghost nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span> Menu
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="/color-contrast-checker/">Contrast</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Browse</a>
+        <a href="/blog/" aria-current="true">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="blog-article">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> › <a href="/blog/">Blog</a> › <span>CSS & Styling</span>
+    </nav>
+
+    <article>
+      <header class="article-header">
+        <span class="article-category">CSS & Styling</span>
+        <h1>CSS Gradients: Linear vs Radial — A Complete Guide with Examples</h1>
+        <div class="article-meta">
+          <span>Published October 16, 2026</span> · <span>7 min read</span>
+        </div>
+        <p class="article-lead">Master linear-gradient() and radial-gradient() in CSS. Learn syntax, angles, color stops, midpoint hints, and practical tips for clean, accessible web gradients.</p>
+      </header>
+
+      <div class="article-body">
+        
+      <h2>Gradients in Modern Interface Design</h2>
+      <p>CSS gradients have traveled a long stylistic road. In the early 2010s, harsh skeuomorphic gradients attempted to mimic bevels, metallic sheen, and glossy plastic buttons. Today, modern digital product design uses gradients with surgical subtlety: soft ambient glows behind cards, glassmorphic backdrop sheen, and organic lighting that breathes life into dark mode interfaces.</p>
+
+      <p>In CSS, gradients are generated mathematically by the browser engine as <code>&lt;image&gt;</code> data types. Because they are vector-drawn at runtime, they scale infinitely with zero pixelation and require zero network image bandwidth.</p>
+
+      <h2>1. The Linear Gradient: Directional Flow</h2>
+      <p>A linear gradient transitions colors smoothly along a straight axis. The syntax consists of an optional direction followed by two or more color stops:</p>
+
+      <pre><code>/* Syntax */
+linear-gradient( [ &lt;angle&gt; | to &lt;side-or-corner&gt; ]?, &lt;color-stop-list&gt; )</code></pre>
+
+      <h3>Direction Specifications</h3>
+      <ul>
+        <li><strong>Keyword Directions:</strong> <code>to right</code>, <code>to bottom</code>, <code>to bottom right</code>. (Note: always include the word <code>to</code>; legacy syntax without <code>to</code> used opposite inversion).</li>
+        <li><strong>Precise Angles:</strong> <code>0deg</code> points straight upward (to top), <code>90deg</code> points to the right, <code>180deg</code> points downward, and <code>135deg</code> points diagonally to the bottom-right.</li>
+      </ul>
+
+      <pre><code>/* Diagonal modern card sheen */
+.card-gradient {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+
+/* Three-stop gradient with distinct positioning */
+.sunset-accent {
+  background: linear-gradient(to right, #f43f5e 0%, #fb923c 50%, #facc15 100%);
+}</code></pre>
+
+      <h2>2. The Radial Gradient: Spherical and Focal Glows</h2>
+      <p>A radial gradient radiates outward from a central focal point, resembling a spotlight, circular ripple, or celestial glow. Its syntax offers granular control over shape, size, and origin:</p>
+
+      <pre><code>/* Syntax */
+radial-gradient( [ &lt;shape&gt; || &lt;size&gt; ]? [ at &lt;position&gt; ]?, &lt;color-stop-list&gt; )</code></pre>
+
+      <h3>Key Radial Parameters:</h3>
+      <ul>
+        <li><strong>Shape:</strong> <code>circle</code> (maintains a strict 1:1 circular aspect ratio regardless of container dimensions) or <code>ellipse</code> (stretches to match the container's rectangular proportions).</li>
+        <li><strong>Positioning:</strong> Specified via <code>at &lt;x&gt; &lt;y&gt;</code>, such as <code>at center</code>, <code>at top left</code>, or precise coordinates like <code>at 20% 40%</code>.</li>
+        <li><strong>Extents:</strong> Sizing keywords like <code>closest-side</code>, <code>farthest-side</code>, <code>closest-corner</code>, or <code>farthest-corner</code> dictate where the outer edge terminates.</li>
+      </ul>
+
+      <pre><code>/* Subtle spotlight glow behind hero heading */
+.hero-glow {
+  background: radial-gradient(circle at 50% 20%, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+}</code></pre>
+
+      <h2>The "Gray Dead Zone" and How to Fix It</h2>
+      <p>A classic visual flaw in CSS gradients occurs when transitioning between two distant complementary hues on the color wheel (for example, vibrant blue to vibrant orange). If you simply write:</p>
+      <pre><code>background: linear-gradient(to right, #0055ff, #ff8800);</code></pre>
+      <p>The midpoint often looks like muddy, washed-out brownish gray. This happens because standard CSS historically interpolates color channels linearly through the sRGB gamut, passing directly through the desaturated middle of the color cube.</p>
+
+      <div class="callout">
+        <p><strong>The Fix:</strong> Insert an intentional intermediate color stop (an analogous hue like violet or golden amber) at <code>50%</code>, or take advantage of modern CSS Color 4 interpolation hints: <code>linear-gradient(in oklab to right, #0055ff, #ff8800)</code>.</p>
+      </div>
+
+      <h2>4 Production-Ready Gradient Snippets</h2>
+
+      <h3>1. Minimal Glass Button Sheen</h3>
+      <pre><code>.glass-button {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+}</code></pre>
+
+      <h3>2. Vibrant Dark Mode Mesh Glow</h3>
+      <pre><code>.dark-ambient-bg {
+  background-color: #0b132b;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.25) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.2) 0px, transparent 50%);
+}</code></pre>
+
+      <h3>3. Subtle Card Top Border Highlight</h3>
+      <pre><code>.card-sheen {
+  border-top: 1px solid transparent;
+  background: 
+    linear-gradient(#1e293b, #1e293b) padding-box,
+    linear-gradient(90deg, #38bdf8, #818cf8, #c084fc) border-box;
+}</code></pre>
+
+      <h2>Accessibility Rules for Gradient Backgrounds</h2>
+      <p>Gradients look stunning, but placing text over a multi-colored background introduces accessibility risks. Under WCAG 2.2, your text must satisfy the <strong>4.5:1 contrast requirement across the entire gradient area</strong>.</p>
+      <p>If your gradient transitions from deep navy (luminance 0.02) to pale sky blue (luminance 0.65), white text may achieve a stellar 12:1 contrast on the left side, yet fall to an illegal 1.8:1 on the right side. Always test text contrast against the <em>lightest point</em> for white text, and against the <em>darkest point</em> for black text.</p>
+    
+      </div>
+
+      <footer class="article-cta">
+        <h3>Design CSS Gradients Visually</h3>
+        <p>Build linear and radial gradients with interactive sliders, adjust angles, position color stops, and export production-ready CSS.</p>
+        <a href="/gradient-generator/" class="btn btn--primary">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          Open CSS Gradient Generator
+        </a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span class="site-footer__brand">Chroma Palette</span>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="/color-contrast-checker/">Contrast</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Palettes</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+      <small>© <span id="year"></span> Chroma Palette. All colors are processed locally in your browser.</small>
+      <span class="site-footer__watermark">by msyahya</span>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('site-nav');
+    if (navToggle && nav) {
+      navToggle.addEventListener('click', () => {
+        const open = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!open));
+        nav.classList.toggle('is-open', !open);
+      });
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -12,6 +12,9 @@
   <meta property="og:url" content="https://www.chromapalette.com/color-contrast-checker/">
   <meta property="og:site_name" content="Chroma Palette">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <meta name="twitter:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <meta name="theme-color" content="#2a9d8f" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1d2a3a" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,6 +44,54 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a WCAG contrast ratio?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A WCAG contrast ratio is a number — expressed as X:1 — that describes how different two colors are in perceived brightness. It is calculated from the relative luminance of each color using the formula defined in WCAG 2.2. A ratio of 1:1 means identical colors; 21:1 is the maximum (pure black on pure white). Higher ratios mean easier reading for all users, especially those with low vision."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between AA and AAA conformance levels?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "WCAG defines two common success criteria levels for color contrast. Level AA — the legal baseline in many jurisdictions — requires a 4.5:1 ratio for normal text and 3:1 for large text. Level AAA is the enhanced standard, demanding 7:1 for normal text and 4.5:1 for large text. AAA is recommended for content that must serve users with severe vision impairments."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What counts as 'large text' in WCAG?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "WCAG 2.2 defines large text as text that is at least 18 pt (approximately 24 px) in regular weight, or at least 14 pt (approximately 18.66 px) when bold. Text that meets either threshold qualifies for the more lenient contrast requirement (3:1 at AA, 4.5:1 at AAA). Decorative text and text inside logos are exempt from contrast requirements entirely."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does contrast ratio apply to icons and buttons?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. WCAG 2.2 Success Criterion 1.4.11 (Non-text Contrast) requires that UI components such as buttons, form inputs, focus indicators, and meaningful icons achieve a minimum 3:1 contrast ratio against their adjacent colors. This applies to the visual boundaries of the component, not the text inside it (which follows the text contrast rules)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I share my contrast result via a URL?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Chroma Palette's Color Contrast Checker encodes your foreground and background color values as URL query parameters (e.g. ?fg=111827&bg=ffffff). You can copy the browser address bar and share it with teammates or paste it into a design document — the tool will restore your exact color pair instantly."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -62,6 +113,7 @@
         <a href="/color-palette-generator/">Palette</a>
         <a href="/gradient-generator/">Gradient</a>
         <a href="/color-palettes/">Browse</a>
+        <a href="/blog/">Blog</a>
       </nav>
     </div>
   </header>
@@ -121,6 +173,71 @@
     </div>
   </main>
 
+  <section class="page-content" aria-label="About this tool">
+    <h2>What Is WCAG Color Contrast — and Why It Matters</h2>
+
+    <p>The <strong>Web Content Accessibility Guidelines (WCAG) 2.2</strong> define a contrast ratio standard that ensures text and interface elements are perceivable by the widest possible audience, including the estimated 300 million people worldwide living with color vision deficiency or low vision. Contrast ratio is computed from the <em>relative luminance</em> of two colors — a perceptually weighted measure of brightness derived from each color channel (R, G, B) linearized and then combined as <code>L = 0.2126R + 0.7152G + 0.0722B</code>. The final ratio is expressed as <strong>lighter&nbsp;÷&nbsp;darker + 0.05</strong>, ranging from 1:1 (no contrast) to 21:1 (black on white).</p>
+
+    <p>WCAG organizes its contrast requirements into three check categories. <strong>Normal text</strong> covers body copy, labels, and any text below the large-text threshold. <strong>Large text</strong> — defined as 18&nbsp;pt (≈&nbsp;24&nbsp;px) regular weight or 14&nbsp;pt (≈&nbsp;18.66&nbsp;px) bold — earns a more lenient threshold because its greater size makes it easier to read even at lower contrast. The third category, <strong>UI components and graphical objects</strong>, applies to buttons, form fields, focus indicators, and meaningful icons; these must clear 3:1 under WCAG 2.2 Success Criterion 1.4.11. Decorative images and disabled controls are exempt.</p>
+
+    <p>Failing contrast requirements has real-world consequences. The Americans with Disabilities Act (ADA) in the United States and the European standard EN&nbsp;301&nbsp;549 both reference WCAG as the technical benchmark for digital accessibility compliance. Beyond legal risk, poor contrast erodes user trust: research consistently shows that hard-to-read text increases bounce rates and lowers task-completion rates for <em>all</em> users — not just those with disabilities. Use this checker alongside <a href="/hex-to-rgb/">Chroma Palette's HEX → RGB converter</a> to inspect raw channel values, or the <a href="/color-palette-generator/">Color Palette Generator</a> to build compliant color systems from the ground up.</p>
+
+    <table>
+      <caption>WCAG 2.2 Contrast Ratio Requirements at a Glance</caption>
+      <thead>
+        <tr>
+          <th scope="col">Conformance Level</th>
+          <th scope="col">Normal Text</th>
+          <th scope="col">Large Text (≥18pt / 14pt bold)</th>
+          <th scope="col">UI Components &amp; Graphics</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>AA</strong> (minimum)</td>
+          <td>4.5:1</td>
+          <td>3:1</td>
+          <td>3:1</td>
+        </tr>
+        <tr>
+          <td><strong>AAA</strong> (enhanced)</td>
+          <td>7:1</td>
+          <td>4.5:1</td>
+          <td>N/A (no AAA criterion)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section class="faq" aria-label="Frequently asked questions">
+      <h3>Frequently Asked Questions</h3>
+
+      <details>
+        <summary>What is a WCAG contrast ratio?</summary>
+        <p>A WCAG contrast ratio is a single number — written as X:1 — that quantifies the difference in perceived brightness between a foreground and background color. It is derived from the relative luminance of each color using a formula standardized in WCAG 2.2. Values range from 1:1 (identical colors, no contrast) to 21:1 (pure black against pure white, maximum contrast). The higher the number, the more readable the text.</p>
+      </details>
+
+      <details>
+        <summary>What is the difference between AA and AAA conformance?</summary>
+        <p>Level <strong>AA</strong> is the widely adopted legal baseline — required by the ADA, EN&nbsp;301&nbsp;549, and many public-sector procurement policies. It demands 4.5:1 for normal text and 3:1 for large text. Level <strong>AAA</strong> is the enhanced tier, requiring 7:1 for normal text and 4.5:1 for large text. AAA is recommended for high-stakes content such as medical information or government services where low-vision users may have the greatest need.</p>
+      </details>
+
+      <details>
+        <summary>What counts as "large text" in WCAG?</summary>
+        <p>WCAG 2.2 defines large text as at least <strong>18 pt (≈ 24 px)</strong> in normal weight, or at least <strong>14 pt (≈ 18.66 px) bold</strong>. Only text meeting these thresholds may use the lower 3:1 (AA) or 4.5:1 (AAA) ratio. Decorative text, text in inactive UI elements, and text that is part of a logo or brand name are fully exempt from contrast requirements.</p>
+      </details>
+
+      <details>
+        <summary>Does contrast ratio apply to icons and buttons?</summary>
+        <p>Yes. WCAG 2.2 Success Criterion 1.4.11 (Non-text Contrast) requires meaningful icons, button borders, input field outlines, and focus indicators to achieve at least <strong>3:1</strong> contrast against adjacent colors. This rule targets the visual boundaries and identifying features of a component — the text <em>inside</em> a button is governed by the text contrast criteria (4.5:1 at AA). Purely decorative icons with no functional meaning are exempt.</p>
+      </details>
+
+      <details>
+        <summary>Can I share my contrast result via a URL?</summary>
+        <p>Yes — Chroma Palette's Color Contrast Checker stores the current foreground and background values as URL query parameters (for example <code>?fg=111827&amp;bg=ffffff</code>). Simply copy the address from your browser bar and share it with a colleague, paste it into a Figma comment, or save it as a design system reference. Anyone who opens the link will see the exact same color pair and pass/fail results without any manual entry.</p>
+      </details>
+    </section>
+  </section>
+
   <footer class="site-footer">
     <div class="site-footer__inner">
       <span class="site-footer__brand">Chroma Palette</span>
@@ -131,6 +248,7 @@
         <a href="/color-palette-generator/">Palette</a>
         <a href="/gradient-generator/">Gradient</a>
         <a href="/color-palettes/">Palettes</a>
+        <a href="/blog/">Blog</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
         <a href="/privacy-policy/">Privacy Policy</a>

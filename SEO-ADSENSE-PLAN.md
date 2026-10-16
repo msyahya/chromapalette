@@ -15,15 +15,14 @@
 - [x] `sitemap.xml` + `robots.txt` live
 - [x] HTML semantik, HTTPS, mobile-responsive, security headers (vercel.json)
 - [x] Brand konsisten "Chroma Palette"
+- [x] `og:image` + `twitter:image` di semua 13 halaman (16 Okt 2026)
+- [x] `apple-touch-icon.png` di semua 13 halaman (16 Okt 2026)
 
-**Yang kurang (penghambat SEO & AdSense):**
-- [ ] Konten teks tipis — tool page mayoritas cuma widget interaktif
-- [ ] Belum ada blog / konten panjang (long-tail keyword)
-- [ ] Belum terverifikasi di Search Console / Analytics
-- [ ] `og:image` / `twitter:image` kosong (twitter:card = summary_large_image tapi tanpa gambar)
-- [ ] Belum ada `apple-touch-icon.png`
-- [ ] Belum ada schema `FAQPage` / `BreadcrumbList`
-- [ ] Konten kurang untuk lolos review AdSense
+- [x] Konten teks tipis — tool page sudah diperkaya (16 Okt 2026)
+- [x] Schema `FAQPage` di 6 tool page (16 Okt 2026)
+- [x] Blog `/blog/` live dengan 8 artikel komprehensif long-tail (16 Okt 2026)
+- [x] Konten substantif siap untuk review AdSense (16 Okt 2026)
+- [ ] Belum terverifikasi di Search Console / Analytics (butuh akun Google pemilik situs)
 
 ---
 
@@ -66,12 +65,12 @@ Tujuan: membangun konten substantif. Ini menggerakkan SEO **dan** AdSense sekali
 ### 2.1 Perkaya konten tiap halaman tool
 Tambahkan 300–600 kata konten teks **di bawah/beside widget** di tiap halaman:
 
-- [ ] `/color-contrast-checker/` — apa itu WCAG AA/AAA, rumus luminance, cara baca rasio
-- [ ] `/hex-to-rgb/` — penjelasan HEX vs RGB vs HSL, kapan pakai yang mana
-- [ ] `/color-shades-generator/` — apa itu tint/shade/ramp, use-case design system
-- [ ] `/color-palette-generator/` — teori harmoni warna (analogous, complementary, triadic)
-- [ ] `/gradient-generator/` — linear vs radial, tips gradient yang baik
-- [ ] `/color-palettes/` + `detail.html` — pastikan tiap palet punya title/desc unik
+- [x] `/color-contrast-checker/` — WCAG AA/AAA, luminance, rasio (16 Okt 2026)
+- [x] `/hex-to-rgb/` — HEX vs RGB vs HSL, kapan pakai yang mana (16 Okt 2026)
+- [x] `/color-shades-generator/` — tint/shade/ramp, use-case design system (16 Okt 2026)
+- [x] `/color-palette-generator/` — teori harmoni warna (analogous, complementary, triadic) (16 Okt 2026)
+- [x] `/gradient-generator/` — linear vs radial, tips + code example (16 Okt 2026)
+- [x] `/color-palettes/` — 60-30-10 rule, color psychology, filter/like feature (16 Okt 2026)
 
 Struktur per halaman (rekomendasi):
 1. `<h2>` heading berbasis keyword
@@ -80,25 +79,28 @@ Struktur per halaman (rekomendasi):
 4. `<details>` FAQ (untuk schema FAQPage)
 
 ### 2.2 Buat blog `/blog/`
-- [ ] Buat halaman index `/blog/` (listing artikel)
-- [ ] Tulis 5–8 artikel long-tail (masing-masing 800–1500 kata):
+- [x] Buat halaman index `/blog/` (listing artikel) (16 Okt 2026)
+- [x] Tulis 5–8 artikel long-tail (masing-masing 800–1500 kata) (16 Okt 2026):
 
-| # | Judul | Target keyword |
-|---|-------|----------------|
-| 1 | WCAG Contrast Ratio Explained (2.x formulas) | "wcag contrast ratio" |
-| 2 | HEX vs RGB vs HSL — When to Use Which | "hex vs rgb vs hsl" |
-| 3 | How to Build an Accessible Color Palette | "accessible color palette" |
-| 4 | CSS Gradients: Linear vs Radial | "css gradient linear radial" |
-| 5 | Color Contrast Checker: AA vs AAA | "contrast checker aa aaa" |
-| 6 | Tints and Shades: A Designer's Guide | "tint shade color" |
-| 7 | Color Theory Basics for UI Designers | "color theory ui" |
-| 8 | How to Convert HEX to RGB by Hand | "hex to rgb" |
+| # | Judul | Target keyword | Status |
+|---|-------|----------------|--------|
+| 1 | WCAG Contrast Ratio Explained: The Formulas Behind Accessible Color | "wcag contrast ratio" | [x] Live |
+| 2 | HEX vs RGB vs HSL: When to Use Each Color Format in CSS | "hex vs rgb vs hsl" | [x] Live |
+| 3 | How to Build an Accessible Color Palette for UI Design | "accessible color palette" | [x] Live |
+| 4 | CSS Gradients: Linear vs Radial — A Complete Guide with Examples | "css gradient linear radial" | [x] Live |
+| 5 | Color Contrast AA vs AAA: What's the Difference and Which Should You Target? | "contrast checker aa aaa" | [x] Live |
+| 6 | Tints, Shades, and Tones: The Designer's Guide to Color Scales | "tint shade color" | [x] Live |
+| 7 | Color Theory for UI Designers: A Practical Introduction | "color theory ui" | [x] Live |
+| 8 | How to Convert HEX to RGB (and Back) by Hand | "hex to rgb" | [x] Live |
 
-- [ ] Tiap artikel: H1 + meta description unik, subheading, internal link ke tool terkait
+- [x] Tiap artikel: H1 + meta description unik, subheading, internal link ke tool terkait (16 Okt 2026)
+- [x] Schema `Article` + `BreadcrumbList` JSON-LD di semua artikel blog (16 Okt 2026)
+- [x] Sitemap.xml diperbarui mencakup `/blog/` dan ke-8 artikel (16 Okt 2026)
+- [x] Header & footer navigasi seluruh situs diperbarui dengan link ke `/blog/` (16 Okt 2026)
 
 ### 2.3 Schema tambahan
-- [ ] `FAQPage` JSON-LD di halaman yang punya FAQ
-- [ ] `BreadcrumbList` JSON-LD di halaman dalam (tool, blog, about)
+- [x] `FAQPage` JSON-LD di 6 tool page (16 Okt 2026)
+- [x] `BreadcrumbList` JSON-LD di halaman tool (sudah ada di semua tool page)
 - [ ] `SoftwareApplication` atau `WebApplication` di homepage (opsional)
 
 ---

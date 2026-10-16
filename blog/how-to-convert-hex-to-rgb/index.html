@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Convert HEX to RGB (and Back) by Hand | Chroma Palette Blog</title>
+  <meta name="description" content="Learn how hexadecimal color codes translate into RGB decimal numbers. Step-by-step breakdown of base-16 math, worked conversion examples, and JavaScript algorithms.">
+  <link rel="canonical" href="https://www.chromapalette.com/blog/how-to-convert-hex-to-rgb/">
+  <meta property="og:title" content="How to Convert HEX to RGB (and Back) by Hand">
+  <meta property="og:description" content="Learn how hexadecimal color codes translate into RGB decimal numbers. Step-by-step breakdown of base-16 math, worked conversion examples, and JavaScript algorithms.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.chromapalette.com/blog/how-to-convert-hex-to-rgb/">
+  <meta property="og:site_name" content="Chroma Palette">
+  <meta property="og:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#2a9d8f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d2a3a" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Convert HEX to RGB (and Back) by Hand",
+    "description": "Learn how hexadecimal color codes translate into RGB decimal numbers. Step-by-step breakdown of base-16 math, worked conversion examples, and JavaScript algorithms.",
+    "author": {
+      "@type": "Organization",
+      "name": "Chroma Palette",
+      "url": "https://www.chromapalette.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Chroma Palette",
+      "url": "https://www.chromapalette.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.chromapalette.com/assets/img/og-default.png"
+      }
+    },
+    "datePublished": "2026-10-16",
+    "dateModified": "2026-10-16",
+    "mainEntityOfPage": "https://www.chromapalette.com/blog/how-to-convert-hex-to-rgb/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.chromapalette.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://www.chromapalette.com/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "How to Convert HEX to RGB (and Back) by Hand",
+        "item": "https://www.chromapalette.com/blog/how-to-convert-hex-to-rgb/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c.6 0 1-.4 1-1 0-.3-.1-.5-.3-.7-.2-.2-.3-.5-.3-.8 0-.6.4-1 1-1h2a5 5 0 0 0 5-5c0-5.2-4-9.5-8.4-9.5z"/><circle cx="7.5" cy="10.5" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16.5" cy="10" r="1.3"/></svg>
+        </span>
+        Chroma Palette
+      </a>
+      <button class="btn btn--ghost nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span> Menu
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="/color-contrast-checker/">Contrast</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Browse</a>
+        <a href="/blog/" aria-current="true">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="blog-article">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> › <a href="/blog/">Blog</a> › <span>CSS & Code</span>
+    </nav>
+
+    <article>
+      <header class="article-header">
+        <span class="article-category">CSS & Code</span>
+        <h1>How to Convert HEX to RGB (and Back) by Hand</h1>
+        <div class="article-meta">
+          <span>Published October 16, 2026</span> · <span>5 min read</span>
+        </div>
+        <p class="article-lead">Learn how hexadecimal color codes translate into RGB decimal numbers. Step-by-step breakdown of base-16 math, worked conversion examples, and JavaScript algorithms.</p>
+      </header>
+
+      <div class="article-body">
+        
+      <h2>Why Understand Color Math?</h2>
+      <p>Every developer has color pickers and browser DevTools at their fingertips. Why take five minutes to understand how hexadecimal colors convert to RGB decimal numbers by hand?</p>
+
+      <p>Because demystifying base-16 notation transforms cryptic codes like <code>#3B82F6</code> from arbitrary strings into predictable data. You will be able to inspect code diffs and instantly recognize that <code>#F3F4F6</code> is a light gray, <code>#1E293B</code> is a dark navy, and <code>#EF4444</code> is an energetic red, without opening an inspector.</p>
+
+      <h2>The Basics: What Does "Hexadecimal" Mean?</h2>
+      <p>We count daily in <strong>decimal (base 10)</strong> using ten symbols: <code>0</code> through <code>9</code>. When we reach ten, we roll over into two digits (<code>10</code>).</p>
+
+      <p><strong>Hexadecimal (base 16)</strong> uses sixteen symbols. To represent numbers from 10 to 15 with a single character, it uses letters A through F:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hex Digit</th>
+              <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Decimal Equivalent</th>
+              <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td><strong>10</strong></td><td><strong>11</strong></td><td><strong>12</strong></td><td><strong>13</strong></td><td><strong>14</strong></td><td><strong>15</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>In a standard 6-digit hex code <code>#RRGGBB</code>, the 6 characters break down into three 2-digit hex pairs: Red, Green, and Blue.</p>
+
+      <h2>The Conversion Formula: HEX to RGB</h2>
+      <p>To convert any 2-digit hex pair into a decimal number from 0 to 255, multiply the first digit by 16 and add the second digit:</p>
+
+      <pre><code>Decimal Value = (First Digit * 16) + Second Digit</code></pre>
+
+      <h3>Worked Example 1: Converting Tailwind Blue (#3B82F6)</h3>
+      <ol>
+        <li><strong>Red Channel (<code>3B</code>):</strong>
+          <br>First digit: <code>3</code> (value 3)
+          <br>Second digit: <code>B</code> (value 11)
+          <br>Calculation: <code>(3 * 16) + 11 = 48 + 11 = <strong>59</strong></code>
+        </li>
+        <li><strong>Green Channel (<code>82</code>):</strong>
+          <br>First digit: <code>8</code> (value 8)
+          <br>Second digit: <code>2</code> (value 2)
+          <br>Calculation: <code>(8 * 16) + 2 = 128 + 2 = <strong>130</strong></code>
+        </li>
+        <li><strong>Blue Channel (<code>F6</code>):</strong>
+          <br>First digit: <code>F</code> (value 15)
+          <br>Second digit: <code>6</code> (value 6)
+          <br>Calculation: <code>(15 * 16) + 6 = 240 + 6 = <strong>246</strong></code>
+        </li>
+      </ol>
+
+      <p>Result: <code>#3B82F6</code> becomes <code>rgb(59, 130, 246)</code>!</p>
+
+      <h2>The Reverse Formula: RGB to HEX</h2>
+      <p>To convert a decimal value (0 to 255) back to a 2-digit hex pair, use integer division and modulo (remainder) by 16:</p>
+      <ul>
+        <li><strong>First Digit:</strong> <code>Math.floor(value / 16)</code></li>
+        <li><strong>Second Digit:</strong> <code>value % 16</code></li>
+      </ul>
+
+      <h3>Worked Example 2: Converting Emerald Green rgb(16, 185, 129)</h3>
+      <ol>
+        <li><strong>Red (16):</strong>
+          <br><code>16 / 16 = 1</code> with remainder <code>0</code> → Hex pair: <code>10</code>
+        </li>
+        <li><strong>Green (185):</strong>
+          <br><code>185 / 16 = 11</code> (which is letter <code>B</code>), with remainder <code>9</code> (<code>11 * 16 = 176; 185 - 176 = 9</code>) → Hex pair: <code>B9</code>
+        </li>
+        <li><strong>Blue (129):</strong>
+          <br><code>129 / 16 = 8</code> with remainder <code>1</code> (<code>8 * 16 = 128; 129 - 128 = 1</code>) → Hex pair: <code>81</code>
+        </li>
+      </ol>
+      <p>Result: <code>rgb(16, 185, 129)</code> becomes <code>#10B981</code>!</p>
+
+      <h2>Shorthand HEX: The 3-Digit Trick</h2>
+      <p>In CSS, whenever both digits in a channel pair are identical, the code can be shortened to 3 characters: <code>#RGB</code>.</p>
+      <p>Crucially, <code>#123</code> does NOT expand to <code>#102030</code>; it duplicates each digit: <code>#112233</code>. That's why pure white <code>#FFFFFF</code> shortens to <code>#FFF</code>, and solid black <code>#000000</code> shortens to <code>#000</code>.</p>
+
+      <h2>Production JavaScript Converter Functions</h2>
+      <pre><code>// Convert HEX to RGB Object
+function hexToRgb(hex) {
+  // Strip leading hash
+  hex = hex.replace(/^#/, '');
+  
+  // Expand shorthand (e.g. "03F") to full form ("0033FF")
+  if (hex.length === 3) {
+    hex = hex.split('').map(char => char + char).join('');
+  }
+  
+  const num = parseInt(hex, 16);
+  return {
+    r: (num >> 16) & 255,
+    g: (num >> 8) & 255,
+    b: num & 255
+  };
+}
+
+// Convert RGB to HEX String
+function rgbToHex(r, g, b) {
+  const toHex = (n) => Math.max(0, Math.min(255, Math.round(n)))
+    .toString(16)
+    .padStart(2, '0');
+    
+  return '#' + toHex(r) + toHex(g) + toHex(b);
+}</code></pre>
+    
+      </div>
+
+      <footer class="article-cta">
+        <h3>Convert Colors Automatically</h3>
+        <p>Paste any HEX, RGB, or HSL color code and get instant, synchronized conversions with one-click copy.</p>
+        <a href="/hex-to-rgb/" class="btn btn--primary">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          Try HEX to RGB Converter
+        </a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span class="site-footer__brand">Chroma Palette</span>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="/color-contrast-checker/">Contrast</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Palettes</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+      <small>© <span id="year"></span> Chroma Palette. All colors are processed locally in your browser.</small>
+      <span class="site-footer__watermark">by msyahya</span>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('site-nav');
+    if (navToggle && nav) {
+      navToggle.addEventListener('click', () => {
+        const open = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!open));
+        nav.classList.toggle('is-open', !open);
+      });
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

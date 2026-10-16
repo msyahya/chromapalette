@@ -12,6 +12,9 @@
   <meta property="og:url" content="https://www.chromapalette.com/gradient-generator/">
   <meta property="og:site_name" content="Chroma Palette">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <meta name="twitter:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <meta name="theme-color" content="#2a9d8f" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1d2a3a" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,6 +44,54 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between linear-gradient and radial-gradient?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A linear-gradient transitions colors along a straight line at a given angle (e.g. 135deg). A radial-gradient radiates outward from a center point in a circular or elliptical shape. Use linear gradients for directional effects and radial gradients for spotlight or glow effects."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I control the direction of a linear gradient?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set the angle in degrees: 0deg goes bottom-to-top, 90deg goes left-to-right, 180deg goes top-to-bottom. You can also use keywords like 'to right', 'to bottom right', etc. The Angle field in this generator maps directly to that degree value."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I add more than two colors to a gradient?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. CSS gradients support any number of color stops. Click '+ Add stop' in this generator to insert additional stops. Each stop has an independent color and percentage position (0–100%) that determines where the transition occurs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I add transparency to a gradient?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use rgba() or hsla() color values for your stops, or use the hex shorthand with an alpha channel (e.g. #ff000080 for 50% transparent red). In CSS you can also write 'transparent' as a stop — the browser treats it as rgba(0,0,0,0)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this generator export production-ready CSS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click 'Copy CSS' to copy the full background property declaration, which you can paste directly into any stylesheet. The output uses standard CSS syntax without vendor prefixes, which are no longer needed in modern browsers."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -62,6 +113,7 @@
         <a href="/color-palette-generator/">Palette</a>
         <a href="/gradient-generator/">Gradient</a>
         <a href="/color-palettes/">Browse</a>
+        <a href="/blog/">Blog</a>
       </nav>
     </div>
   </header>
@@ -123,6 +175,60 @@
     </div>
   </main>
 
+  <section class="page-content" aria-label="About this tool">
+    <h2>CSS Gradients — Linear, Radial, and How to Use Them</h2>
+
+    <p>A CSS gradient is a smooth transition between two or more colors generated entirely by the browser — no image file required. The two core functions are <code>linear-gradient()</code> and <code>radial-gradient()</code>. A <strong>linear gradient</strong> blends colors along a straight axis defined by an angle (e.g. <code>135deg</code>) or a direction keyword such as <code>to right</code> or <code>to bottom left</code>. A <strong>radial gradient</strong> radiates outward from a center point; you control its shape (<code>circle</code> or <code>ellipse</code>) and size with keywords like <code>closest-side</code>, <code>farthest-corner</code> (the default), or an explicit length. Both types accept unlimited color stops — each a color value plus an optional percentage position that pins where the transition lands.</p>
+
+    <p>Color stop placement is where fine-tuning happens. By default, stops are spread evenly, but you can override any stop's position: <code>linear-gradient(90deg, #2a9d8f 20%, #264653 80%)</code> holds the first color for the opening 20% and the second for the last 20%, compressing the blend into the middle. You can also insert a <em>midpoint hint</em> — a bare percentage between two stops — to shift the halfway point of the blend without adding a new color. For UI work, 2–3 stops almost always produce cleaner, more professional results than rainbow multi-stop gradients. If you need more colors, try pairing stops that are perceptually adjacent in HSL space to avoid the muddy grey zone that RGB interpolation can create through highly saturated hues. You can use the <a href="/color-palette-generator/">Palette Generator</a> to find harmonious starting colors, or the <a href="/hex-to-rgb/">HEX / RGB / HSL Converter</a> to inspect their HSL values before committing.</p>
+
+    <p>Gradients work best as backgrounds for hero sections, cards, buttons, and decorative dividers — not behind body text. When you place text over a gradient background, accessibility requires a contrast ratio of at least 4.5:1 for normal text (WCAG AA). Because the luminance shifts across the gradient, check contrast at the lightest <em>and</em> darkest points. Here is a minimal, production-ready example:</p>
+
+    <pre><code>/* Linear gradient — 135° angle, two stops */
+.hero {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Radial gradient — circle from center */
+.card {
+  background: radial-gradient(circle, #8e2de2 0%, #4a00e0 100%);
+}
+
+/* Transparent fade — useful for overlays */
+.overlay {
+  background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 100%);
+}</code></pre>
+
+    <section class="faq" aria-label="Frequently asked questions">
+      <h3>Frequently Asked Questions</h3>
+
+      <details>
+        <summary>What is the difference between <code>linear-gradient</code> and <code>radial-gradient</code>?</summary>
+        <p>A <code>linear-gradient()</code> blends colors along a straight line at a specified angle or direction, producing a one-dimensional sweep. A <code>radial-gradient()</code> spreads colors outward from a center point in a circular or elliptical shape, making it ideal for spotlight, halo, or glow effects. Choose linear for directional or angled backgrounds and radial for centered, organic-feeling designs.</p>
+      </details>
+
+      <details>
+        <summary>How do I control the direction of a linear gradient?</summary>
+        <p>Use a degree value where <code>0deg</code> points upward (bottom-to-top), <code>90deg</code> points right (left-to-right), and <code>180deg</code> points down (top-to-bottom). Alternatively, use keyword syntax: <code>to right</code>, <code>to bottom</code>, <code>to top left</code>, etc. The <strong>Angle</strong> field in this generator sets that degree value directly — just type or adjust it to rotate your gradient live.</p>
+      </details>
+
+      <details>
+        <summary>Can I add more than two colors to a gradient?</summary>
+        <p>Yes — CSS gradients support any number of color stops, and this generator allows up to six. Click <strong>+ Add stop</strong> to insert a new stop at the midpoint of the largest existing gap. Each stop has its own color picker and position input (0–100%), giving you precise control over multi-step transitions. For most UI purposes, 2–3 stops keep gradients looking clean and intentional.</p>
+      </details>
+
+      <details>
+        <summary>How do I add transparency to a gradient?</summary>
+        <p>Replace any stop's solid hex color with an <code>rgba()</code> or <code>hsla()</code> value that includes an alpha channel, for example <code>rgba(0, 0, 0, 0.6)</code>. You can also use the 8-digit hex notation: <code>#00000099</code> for roughly 60% opaque black. A common technique is fading from <code>transparent</code> to a solid color to create overlays that let a photo show through at the top while darkening toward the bottom for text legibility.</p>
+      </details>
+
+      <details>
+        <summary>Does this generator export production-ready CSS?</summary>
+        <p>Yes. Clicking <strong>Copy CSS</strong> copies the full <code>background</code> property declaration — for example, <code>background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);</code> — which you can paste straight into any stylesheet or design token. The output uses modern CSS syntax with no vendor prefixes, which are no longer needed in any evergreen browser. The <strong>Copy HEX colors</strong> button exports just the raw hex values if you want to bring them into another tool like the <a href="/color-palette-generator/">Palette Generator</a>.</p>
+      </details>
+    </section>
+  </section>
+
   <footer class="site-footer">
     <div class="site-footer__inner">
       <span class="site-footer__brand">Chroma Palette</span>
@@ -133,6 +239,7 @@
         <a href="/color-palette-generator/">Palette</a>
         <a href="/gradient-generator/">Gradient</a>
         <a href="/color-palettes/">Palettes</a>
+        <a href="/blog/">Blog</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
         <a href="/privacy-policy/">Privacy Policy</a>

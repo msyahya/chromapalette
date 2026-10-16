@@ -12,6 +12,9 @@
   <meta property="og:url" content="https://www.chromapalette.com/color-shades-generator/">
   <meta property="og:site_name" content="Chroma Palette">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <meta name="twitter:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <meta name="theme-color" content="#2a9d8f" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1d2a3a" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,6 +23,54 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between a tint and a shade?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A tint is created by mixing a color with white, making it lighter while preserving the original hue. A shade is created by mixing a color with black, making it darker. A tone, by contrast, is created by mixing with grey — reducing saturation without dramatically changing lightness. In UI design, tints are ideal for backgrounds and hover states, while shades work well for borders, shadows, and active states."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many steps should a color scale have?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most modern design systems use 9–11 steps. Tailwind CSS uses 11 steps (50, 100–900, 950), Material Design uses 10, and Radix UI uses 12. An 11-step scale gives you enough granularity for backgrounds (50–100), borders (200–300), interactive states (400–600), text (700–900), and high-contrast surfaces (950) — all without redundancy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between HSL mode and Mix mode?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "HSL (Lightness Steps) mode keeps your base color's hue and saturation constant and simply adjusts the HSL lightness value across the scale. This is mathematically clean but can look desaturated at the extremes. Mix mode blends the base color with pure white (for tints) and pure black (for shades), simulating how physical pigments blend. Mix mode generally produces more natural-looking, perceptually balanced ramps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use the output directly as CSS custom properties?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click 'Copy as CSS variables' to get a ready-to-paste block of CSS custom properties like --brand-50 through --brand-950. Paste them into your :root {} block and reference them anywhere in your stylesheet with var(--brand-500). You can also copy the scale as JSON for use in JavaScript theme configs or design tokens."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I choose the right base color for my scale?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Start with your brand's primary color — ideally a mid-range hue with moderate saturation (HSL saturation 50–80%, lightness 40–60%). Highly saturated or very light/dark base colors can produce washed-out extremes. After generating your scale, use the Chroma Palette Contrast Checker to verify that your text colors pass WCAG AA on your chosen background shades."
+        }
+      }
+    ]
+  }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,6 +113,7 @@
         <a href="/color-palette-generator/">Palette</a>
         <a href="/gradient-generator/">Gradient</a>
         <a href="/color-palettes/">Browse</a>
+        <a href="/blog/">Blog</a>
       </nav>
     </div>
   </header>
@@ -124,6 +176,111 @@
     </div>
   </main>
 
+  <section class="page-content" aria-label="About this tool">
+    <article>
+      <h2>Tints, Shades, and Color Ramps — The Designer's Scale</h2>
+      <p>
+        Every color in a polished design system is really part of a <strong>color ramp</strong> — a carefully graduated
+        scale that stretches from near-white to near-black while keeping the original hue intact. The three
+        building blocks of any ramp are <strong>tints</strong>, <strong>shades</strong>, and <strong>tones</strong>.
+        A <em>tint</em> is produced by blending a color with white, which raises its lightness while keeping the hue
+        recognizable — perfect for subtle backgrounds and disabled states. A <em>shade</em> is the opposite: mixing
+        with black deepens the color for borders, shadows, and pressed states. A <em>tone</em> sits in between,
+        mixing with grey to reduce saturation without a dramatic lightness shift, useful for muted or neutral
+        variants of a brand color.
+      </p>
+      <p>
+        Design systems like <strong>Tailwind CSS</strong>, <strong>Material Design</strong>, and
+        <strong>Radix UI</strong> all ship a numeric color scale (commonly 50–950) because it gives teams a shared
+        vocabulary. Instead of arguing over "make it a bit lighter," developers and designers point to a slot:
+        <code>brand-100</code> for a light background, <code>brand-500</code> for the interactive element,
+        <code>brand-900</code> for high-contrast text. An 11-step scale covers every UI scenario — backgrounds,
+        borders, interactive states, focus rings, and readable text — without introducing redundant stops.
+        Once you generate your ramp here, hit <em>Copy as CSS variables</em> to get a
+        <code>--brand-50</code> → <code>--brand-950</code> block ready to paste into your <code>:root {}</code>.
+        For JavaScript-based theme configs, use <em>Copy as JSON</em> and paste directly into Tailwind's
+        <code>extend.colors</code> or a Style Dictionary token file.
+      </p>
+      <p>
+        This tool offers two generation algorithms. <strong>HSL (Lightness Steps)</strong> keeps hue and saturation
+        locked and sweeps only the lightness channel — predictable and great for monochromatic palettes where
+        mathematical uniformity matters. <strong>Mix mode</strong> blends your base color with pure white (for
+        tints) and pure black (for shades), closer to how physical pigments behave and typically producing warmer,
+        more perceptually balanced ramps. If you want to dig deeper into how individual color values translate
+        across formats, the <a href="/hex-to-rgb/">HEX → RGB / HSL Converter</a> is a useful companion — and once
+        your scale is ready, check legibility with the
+        <a href="/color-palette-generator/">Palette Generator</a> to confirm harmonious pairings.
+      </p>
+
+      <h3>5 practical use-cases for a color scale in UI design</h3>
+      <ul>
+        <li><strong>Hover &amp; active states</strong> — step one or two slots darker than the base for interactive feedback without a harsh jump.</li>
+        <li><strong>Accessible text on colored backgrounds</strong> — pick a shade dark enough (700–950) to guarantee WCAG AA contrast on light tint backgrounds.</li>
+        <li><strong>Semantic backgrounds &amp; surfaces</strong> — use the lightest tints (50–100) for page backgrounds, cards, and sidebar fills.</li>
+        <li><strong>Data visualization</strong> — a single-hue ramp lets you encode magnitude in charts and heat-maps while keeping brand colors consistent.</li>
+        <li><strong>Border &amp; divider hierarchy</strong> — 200 for subtle separators, 300 for card outlines, 400 for focused input rings — all from one scale.</li>
+      </ul>
+
+      <section class="faq" aria-label="Frequently asked questions">
+        <h3>Frequently Asked Questions</h3>
+
+        <details>
+          <summary>What is the difference between a tint and a shade?</summary>
+          <p>
+            A <strong>tint</strong> is a color mixed with white — it becomes lighter while the hue stays the same.
+            A <strong>shade</strong> is a color mixed with black — it becomes darker. A <strong>tone</strong> adds
+            grey, reducing saturation without swinging dramatically toward light or dark. In practice, tints give
+            you soft, airy backgrounds and disabled-state fills, while shades deliver depth for borders, pressed
+            buttons, and shadow-adjacent surfaces.
+          </p>
+        </details>
+
+        <details>
+          <summary>How many steps should a color scale have?</summary>
+          <p>
+            Nine to eleven steps is the sweet spot used by most modern design systems. Tailwind CSS ships 11
+            (50, 100–900, 950), Material Design uses 10, and Radix Primitives uses 12. An 11-step scale lets you
+            assign dedicated slots to backgrounds (50–100), borders (200–300), interactive states (400–600),
+            body text (700–800), and high-contrast headings or dark-mode surfaces (900–950) — with no wasted
+            duplicates.
+          </p>
+        </details>
+
+        <details>
+          <summary>What is the difference between HSL mode and Mix mode?</summary>
+          <p>
+            <strong>HSL mode</strong> (Lightness Steps) holds hue and saturation constant and shifts only the
+            lightness channel — the simplest, most predictable approach. <strong>Mix mode</strong> blends the
+            base color with white or black at each step, simulating pigment mixing. Mix mode usually feels more
+            natural and avoids the desaturated look that can appear at HSL extremes, especially for vivid or
+            highly saturated base colors.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I use the output directly as CSS custom properties?</summary>
+          <p>
+            Yes — click <em>Copy as CSS variables</em> to copy a ready-to-use block like
+            <code>--brand-50: #f0fdfb;</code> through <code>--brand-950: #082824;</code>. Paste it into your
+            <code>:root {}</code> and reference any stop with <code>var(--brand-500)</code>. The JSON export
+            works directly with Tailwind's <code>theme.extend.colors</code> or Style Dictionary token files.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I choose the right base color for my scale?</summary>
+          <p>
+            Aim for a hue with moderate saturation (50–80 %) and mid-range lightness (40–60 % in HSL). Extremely
+            saturated or very light/dark bases can produce washed-out or indistinguishable steps at the
+            extremes. Once you have a candidate, generate the full ramp, then use Chroma Palette's
+            <a href="/color-contrast-checker/">Contrast Checker</a> to confirm your text shades pass WCAG AA
+            (≥ 4.5 : 1) against your intended background tints.
+          </p>
+        </details>
+      </section>
+    </article>
+  </section>
+
   <footer class="site-footer">
     <div class="site-footer__inner">
       <span class="site-footer__brand">Chroma Palette</span>
@@ -134,6 +291,7 @@
         <a href="/color-palette-generator/">Palette</a>
         <a href="/gradient-generator/">Gradient</a>
         <a href="/color-palettes/">Palettes</a>
+        <a href="/blog/">Blog</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
         <a href="/privacy-policy/">Privacy Policy</a>
