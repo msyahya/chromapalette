@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing for Color Blindness: A Practical Accessibility Guide | Chroma Palette Blog</title>
+  <meta name="description" content="Learn how to make UI designs accessible to the 300 million people with color vision deficiency. Covers types of color blindness, simulation tools, design rules, and common pitfalls.">
+  <link rel="canonical" href="https://www.chromapalette.com/blog/designing-for-color-blindness/">
+  <meta property="og:title" content="Designing for Color Blindness: A Practical Accessibility Guide">
+  <meta property="og:description" content="Learn how to make UI designs accessible to the 300 million people with color vision deficiency. Covers types of color blindness, simulation tools, design rules, and common pitfalls.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.chromapalette.com/blog/designing-for-color-blindness/">
+  <meta property="og:site_name" content="Chroma Palette">
+  <meta property="og:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#2a9d8f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d2a3a" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Designing for Color Blindness: A Practical Accessibility Guide",
+    "description": "Learn how to make UI designs accessible to the 300 million people with color vision deficiency. Covers types of color blindness, simulation tools, design rules, and common pitfalls.",
+    "author": { "@type": "Organization", "name": "Chroma Palette", "url": "https://www.chromapalette.com/" },
+    "publisher": { "@type": "Organization", "name": "Chroma Palette", "url": "https://www.chromapalette.com/" },
+    "datePublished": "2026-10-18",
+    "dateModified": "2026-10-18",
+    "mainEntityOfPage": "https://www.chromapalette.com/blog/designing-for-color-blindness/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.chromapalette.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.chromapalette.com/blog/" },
+      { "@type": "ListItem", "position": 3, "name": "Designing for Color Blindness: A Practical Accessibility Guide", "item": "https://www.chromapalette.com/blog/designing-for-color-blindness/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c.6 0 1-.4 1-1 0-.3-.1-.5-.3-.7-.2-.2-.3-.5-.3-.8 0-.6.4-1 1-1h2a5 5 0 0 0 5-5c0-5.2-4-9.5-8.4-9.5z"/><circle cx="7.5" cy="10.5" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16.5" cy="10" r="1.3"/></svg>
+        </span>
+        Chroma Palette
+      </a>
+      <button class="btn btn--ghost nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span> Menu
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="/color-contrast-checker/">Contrast</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Browse</a>
+        <a href="/blog/" aria-current="true">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="blog-article">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> › <a href="/blog/">Blog</a> › <span>Accessibility</span>
+    </nav>
+    <article>
+      <header class="article-header">
+        <span class="article-category">Accessibility</span>
+        <h1>Designing for Color Blindness: A Practical Accessibility Guide</h1>
+        <div class="article-meta">
+          <span>Published October 18, 2026</span> · <span>7 min read</span>
+        </div>
+        <p class="article-lead">Learn how to make UI designs accessible to the 300 million people with color vision deficiency. Covers types of color blindness, simulation tools, design rules, and common pitfalls.</p>
+      </header>
+      <div class="article-body">
+        
+      <h2>The Scope of Color Vision Deficiency</h2>
+      <p>Color blindness — more precisely called color vision deficiency (CVD) — affects approximately 300 million people worldwide. In populations of Northern European descent, it occurs in around 8% of males and 0.5% of females, making it one of the most common inherited traits in humans. In a typical enterprise software user base of 10,000 people, you can statistically expect 400 to 800 users with some form of CVD.</p>
+
+      <p>Unlike many accessibility considerations that require specialized hardware or software, color blindness impairs the ability to distinguish everyday digital interfaces without any apparent indication. Users with CVD rarely report their condition; they quietly struggle with interfaces that rely on color as the sole means of communication.</p>
+
+      <h2>The Main Types of Color Blindness</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Prevalence (Males)</th>
+              <th>What They Cannot Distinguish</th>
+              <th>Affected Color Pairs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Deuteranopia / Deuteranomaly</strong></td>
+              <td>~5% (most common)</td>
+              <td>Red-green distinction (green cone missing/deficient)</td>
+              <td>Red/green, purple/blue, orange/brown</td>
+            </tr>
+            <tr>
+              <td><strong>Protanopia / Protanomaly</strong></td>
+              <td>~2.5%</td>
+              <td>Red perception (red cone missing/deficient)</td>
+              <td>Red appears very dark, confusion with green/brown</td>
+            </tr>
+            <tr>
+              <td><strong>Tritanopia / Tritanomaly</strong></td>
+              <td>~0.001% (rare)</td>
+              <td>Blue-yellow distinction (blue cone missing)</td>
+              <td>Blue/green, yellow/pink, purple/red</td>
+            </tr>
+            <tr>
+              <td><strong>Achromatopsia</strong></td>
+              <td>~0.003%</td>
+              <td>All color — sees only grayscale</td>
+              <td>Any color distinction</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>The Fundamental Rule: Never Use Color Alone</h2>
+      <p>WCAG 2.2 Success Criterion 1.4.1 (Use of Color) states explicitly: Color is not used as the only visual means of conveying information, indicating an action, prompting a response, or distinguishing a visual element.</p>
+
+      <p>This single principle, applied consistently, eliminates the majority of color blindness accessibility issues. Every piece of information conveyed through color must have a redundant visual cue:</p>
+
+      <ul>
+        <li><strong>Form validation errors:</strong> Do not only change the input border from gray to red. Add an error icon, a descriptive error message below the field, and optionally a text label color change.</li>
+        <li><strong>Chart data series:</strong> Do not differentiate data series solely by color fill. Add distinct patterns, icons, or direct labels to each series.</li>
+        <li><strong>Status indicators:</strong> Traffic-light systems (red/amber/green) must include text labels such as Critical, Warning, and Healthy, or icons for users who cannot distinguish the hues.</li>
+        <li><strong>Links vs plain text:</strong> Ensure links are distinguishable from surrounding text by underline or font weight, not color alone.</li>
+      </ul>
+
+      <h2>Designing a Color-Blind Friendly Palette</h2>
+      <p>Certain color combinations are statistically safe for the majority of CVD users, while others should be avoided entirely as primary differentiation mechanisms:</p>
+
+      <h3>Safe Color Pairs (distinguishable by most CVD types):</h3>
+      <ul>
+        <li>Blue and Orange</li>
+        <li>Blue and Red (with sufficient lightness difference)</li>
+        <li>Dark Purple and Yellow</li>
+        <li>Black and White (always safe)</li>
+        <li>Blue and Grey (with lightness variation)</li>
+      </ul>
+
+      <h3>Problematic Color Pairs to Avoid as Sole Differentiators:</h3>
+      <ul>
+        <li>Red and Green (affects ~8% of male users — the most common CVD)</li>
+        <li>Red and Brown</li>
+        <li>Green and Brown</li>
+        <li>Blue and Purple (especially at similar lightness)</li>
+        <li>Pink and Grey</li>
+      </ul>
+
+      <div class="callout">
+        <p><strong>The Grayscale Test:</strong> Convert your UI to grayscale in CSS using <code>filter: grayscale(100%)</code> on the root element, or use your OS grayscale mode. If all critical information, interactive states, and data distinctions remain fully understandable, your design passes the fundamental color accessibility test.</p>
+      </div>
+
+      <h2>Simulating Color Blindness During Design</h2>
+      <p>Several tools allow you to simulate how your design appears under different CVD conditions:</p>
+
+      <ul>
+        <li><strong>Chrome DevTools:</strong> Open DevTools, go to the Rendering tab, and select Emulate vision deficiencies. Choose from Protanopia, Deuteranopia, Tritanopia, Achromatopsia, and blurred vision.</li>
+        <li><strong>macOS:</strong> System Preferences, Accessibility, Display, Color Filters. Select from Grayscale, Red/Green filter Protanopia, Red/Green filter Deuteranopia, or Blue/Yellow filter Tritanopia.</li>
+        <li><strong>Windows:</strong> Settings, Ease of Access, Color Filters. Provides Grayscale, Inverted, and Grayscale-Inverted options plus color blindness filters.</li>
+        <li><strong>Figma:</strong> The Color Blind plugin by Adam Argyle simulates all major CVD types directly in your design canvas.</li>
+      </ul>
+
+      <h2>Practical Design Checklist for CVD Accessibility</h2>
+      <ol>
+        <li>All error, success, and warning states use icons AND text in addition to color change</li>
+        <li>Form input focus states are distinguishable without relying on color (outline plus background change)</li>
+        <li>Links within body text have an underline or other non-color differentiator</li>
+        <li>Charts and data visualizations use patterns, labels, or shapes as secondary encodings</li>
+        <li>UI passes grayscale simulation without loss of meaning</li>
+        <li>Interactive elements meet <a href="/color-contrast-checker/">WCAG 3:1 non-text contrast</a> requirements for users with low vision combined with CVD</li>
+        <li>Color palette reviewed under deuteranopia and protanopia simulation (the most common CVDs)</li>
+      </ol>
+    
+      </div>
+      <footer class="article-cta">
+        <h3>Verify Your Color Combinations</h3>
+        <p>Test foreground and background pairs against WCAG contrast thresholds — the first line of defense for color-blind accessible design.</p>
+        <a href="/color-contrast-checker/" class="btn btn--primary">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          Open Color Contrast Checker
+        </a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span class="site-footer__brand">Chroma Palette</span>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="/color-contrast-checker/">Contrast</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Palettes</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+      <small>Copyright <span id="year"></span> Chroma Palette. All colors are processed locally in your browser.</small>
+      <span class="site-footer__watermark">by msyahya</span>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('site-nav');
+    if (navToggle && nav) {
+      navToggle.addEventListener('click', () => {
+        const open = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!open));
+        nav.classList.toggle('is-open', !open);
+      });
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

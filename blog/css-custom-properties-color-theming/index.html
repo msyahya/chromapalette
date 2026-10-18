@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Custom Properties for Color Theming: A Design System Approach | Chroma Palette Blog</title>
+  <meta name="description" content="Master CSS custom properties for scalable color theming. Learn naming conventions, token hierarchies, dark mode implementation, and component-level overrides with practical examples.">
+  <link rel="canonical" href="https://www.chromapalette.com/blog/css-custom-properties-color-theming/">
+  <meta property="og:title" content="CSS Custom Properties for Color Theming: A Design System Approach">
+  <meta property="og:description" content="Master CSS custom properties for scalable color theming. Learn naming conventions, token hierarchies, dark mode implementation, and component-level overrides with practical examples.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.chromapalette.com/blog/css-custom-properties-color-theming/">
+  <meta property="og:site_name" content="Chroma Palette">
+  <meta property="og:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.chromapalette.com/assets/img/og-default.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#2a9d8f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d2a3a" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "CSS Custom Properties for Color Theming: A Design System Approach",
+    "description": "Master CSS custom properties for scalable color theming. Learn naming conventions, token hierarchies, dark mode implementation, and component-level overrides with practical examples.",
+    "author": { "@type": "Organization", "name": "Chroma Palette", "url": "https://www.chromapalette.com/" },
+    "publisher": { "@type": "Organization", "name": "Chroma Palette", "url": "https://www.chromapalette.com/" },
+    "datePublished": "2026-10-18",
+    "dateModified": "2026-10-18",
+    "mainEntityOfPage": "https://www.chromapalette.com/blog/css-custom-properties-color-theming/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.chromapalette.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.chromapalette.com/blog/" },
+      { "@type": "ListItem", "position": 3, "name": "CSS Custom Properties for Color Theming: A Design System Approach", "item": "https://www.chromapalette.com/blog/css-custom-properties-color-theming/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c.6 0 1-.4 1-1 0-.3-.1-.5-.3-.7-.2-.2-.3-.5-.3-.8 0-.6.4-1 1-1h2a5 5 0 0 0 5-5c0-5.2-4-9.5-8.4-9.5z"/><circle cx="7.5" cy="10.5" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16.5" cy="10" r="1.3"/></svg>
+        </span>
+        Chroma Palette
+      </a>
+      <button class="btn btn--ghost nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span> Menu
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="/color-contrast-checker/">Contrast</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Browse</a>
+        <a href="/blog/" aria-current="true">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="blog-article">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> › <a href="/blog/">Blog</a> › <span>CSS & Code</span>
+    </nav>
+    <article>
+      <header class="article-header">
+        <span class="article-category">CSS & Code</span>
+        <h1>CSS Custom Properties for Color Theming: A Design System Approach</h1>
+        <div class="article-meta">
+          <span>Published October 18, 2026</span> · <span>7 min read</span>
+        </div>
+        <p class="article-lead">Master CSS custom properties for scalable color theming. Learn naming conventions, token hierarchies, dark mode implementation, and component-level overrides with practical examples.</p>
+      </header>
+      <div class="article-body">
+        
+      <h2>The Problem CSS Custom Properties Solve</h2>
+      <p>Before CSS custom properties (commonly called CSS variables), maintaining color consistency across a large web application meant duplicating hex codes throughout thousands of lines of CSS, depending on Sass or Less preprocessing, or using a CSS-in-JS solution that added JavaScript overhead to what should be a pure styling concern.</p>
+
+      <p>Introduced in the CSS Custom Properties Level 1 specification and supported in all modern browsers since 2016, CSS custom properties enable true runtime design tokens — values that cascade, can be overridden in local scope, respond to media queries, and are fully accessible via JavaScript without style recalculation.</p>
+
+      <h2>Understanding the Token Hierarchy</h2>
+      <p>A well-structured color token system operates across three semantic layers:</p>
+
+      <h3>Layer 1: Raw Scale Tokens</h3>
+      <p>These are the mathematical outputs of your color scale generator — every step of every hue in your palette. They are named descriptively and serve as the vocabulary from which higher-level tokens are drawn:</p>
+
+      <pre><code>:root {
+  /* Blue Scale */
+  --color-blue-50:  #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+  --color-blue-950: #172554;
+}</code></pre>
+
+      <h3>Layer 2: Semantic Decision Tokens</h3>
+      <p>These tokens assign meaning to the raw scale values. They describe intent rather than appearance — <code>--color-action</code> rather than <code>--color-blue-600</code>. This is where your design decisions live:</p>
+
+      <pre><code>:root {
+  /* Semantic assignments — light mode */
+  --bg:           var(--color-slate-50);
+  --surface:      #ffffff;
+  --text:         var(--color-slate-900);
+  --text-muted:   var(--color-slate-400);
+  --border:       var(--color-slate-200);
+
+  --action:       var(--color-blue-600);
+  --action-hover: var(--color-blue-700);
+  --action-text:  #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:           var(--color-slate-900);
+    --surface:      #1e293b;
+    --text:         var(--color-slate-100);
+    --text-muted:   var(--color-slate-400);
+    --border:       #334155;
+    --action:       var(--color-blue-400);
+    --action-hover: var(--color-blue-300);
+    --action-text:  var(--color-slate-900);
+  }
+}</code></pre>
+
+      <h3>Layer 3: Component-Level Tokens</h3>
+      <p>The most granular layer allows specific components to override semantic tokens within their scope using CSS custom property inheritance:</p>
+
+      <pre><code>.card {
+  --surface: var(--color-slate-50);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.btn--success {
+  --action: var(--success);
+  --action-hover: #047647;
+}
+.btn--success:is(:hover, :focus-visible) {
+  background: var(--action-hover);
+}</code></pre>
+
+      <h2>Naming Convention Best Practices</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Anti-Pattern</th>
+              <th>Why It Breaks Down</th>
+              <th>Better Alternative</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>--blue</code></td>
+              <td>Not descriptive — blue might become teal in a rebrand</td>
+              <td><code>--color-action</code> or <code>--brand-primary</code></td>
+            </tr>
+            <tr>
+              <td><code>--button-color</code></td>
+              <td>Too component-specific for a global token</td>
+              <td><code>--action</code> (shared by buttons, links, checkboxes)</td>
+            </tr>
+            <tr>
+              <td><code>--lightblue</code></td>
+              <td>No scale context — is this the 100 or the 300?</td>
+              <td><code>--color-blue-200</code></td>
+            </tr>
+            <tr>
+              <td><code>--text1</code>, <code>--text2</code></td>
+              <td>Opaque numbering with no semantic meaning</td>
+              <td><code>--text</code>, <code>--text-muted</code>, <code>--text-disabled</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Accessing CSS Variables in JavaScript</h2>
+      <p>Unlike Sass variables which are compiled away, CSS custom properties are live in the browser CSSOM. JavaScript can read and write them at runtime without triggering full style recalculation:</p>
+
+      <pre><code>// Read a CSS custom property value
+const root = document.documentElement;
+const actionColor = getComputedStyle(root)
+  .getPropertyValue('--action')
+  .trim();
+
+// Override a token at runtime (e.g. user theme picker)
+root.style.setProperty('--action', '#7c3aed');
+
+// Remove the override, restoring the stylesheet default
+root.style.removeProperty('--action');</code></pre>
+
+      <p>This pattern powers runtime theme customization, per-user color preference saving, and dynamic design token preview tools — all without a single full-page reload. Pair this technique with our <a href="/color-shades-generator/">Shades Generator</a> to generate complete token scales, and our <a href="/hex-to-rgb/">HEX to RGB Converter</a> to translate brand hex codes into HSL values ideal for custom property use.</p>
+    
+      </div>
+      <footer class="article-cta">
+        <h3>Generate Your Color Scale</h3>
+        <p>Create a complete tonal scale from any base color and export it as CSS custom property declarations ready to paste.</p>
+        <a href="/color-shades-generator/" class="btn btn--primary">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          Open Color Shades Generator
+        </a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span class="site-footer__brand">Chroma Palette</span>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="/color-contrast-checker/">Contrast</a>
+        <a href="/hex-to-rgb/">Converter</a>
+        <a href="/color-shades-generator/">Shades</a>
+        <a href="/color-palette-generator/">Palette</a>
+        <a href="/gradient-generator/">Gradient</a>
+        <a href="/color-palettes/">Palettes</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+      <small>Copyright <span id="year"></span> Chroma Palette. All colors are processed locally in your browser.</small>
+      <span class="site-footer__watermark">by msyahya</span>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('site-nav');
+    if (navToggle && nav) {
+      navToggle.addEventListener('click', () => {
+        const open = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!open));
+        nav.classList.toggle('is-open', !open);
+      });
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
