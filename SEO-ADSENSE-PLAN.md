@@ -136,7 +136,7 @@ Struktur per halaman (rekomendasi):
 - [ ] Aktifkan **Auto Ads** (paling mudah) ATAU
 - [ ] Pasang unit manual di tempat strategis (hindari menutupi tool)
 - [ ] Update Privacy Policy untuk menyebut iklan + cookie (lihat catatan)
-- [ ] Pasang `ads.txt` di root: `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`
+- [x] Pasang `ads.txt` di root: `google.com, pub-6861970842221337, DIRECT, f08c47fec0942fa0` (18 Okt 2026)
 
 ### Catatan penting
 - **Jangan daftar AdSense sekarang** — konten masih tipis, hampir pasti ditolak & bisa bikin domain "tercatat".
@@ -167,7 +167,7 @@ Struktur per halaman (rekomendasi):
 
 ### ads.txt (file di root, kontennya)
 ```
-google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-6861970842221337, DIRECT, f08c47fec0942fa0
 ```
 
 ### FAQPage JSON-LD (contoh, tempel di halaman yang punya FAQ)
