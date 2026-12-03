@@ -39,6 +39,79 @@
     "url": "https://www.chromapalette.com/"
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Chroma Palette",
+    "url": "https://www.chromapalette.com/",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free, client-side color tools for designers: WCAG contrast checker, HEX/RGB/HSL converter, shades, palette, and gradient generators. No sign-up, runs in your browser."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need to create an account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Every tool runs entirely in your browser. Nothing you type or paste is sent to a server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the contrast results accurate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The contrast checker implements the WCAG 2.x relative luminance and contrast ratio formulas and rounds threshold decisions correctly, so a value of 4.49:1 correctly fails a 4.5:1 requirement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I share my colors with someone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Each tool stores its current state in the URL, so you can copy the link and the recipient sees the same colors."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between HEX, RGB, and HSL?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "They describe the same color in different ways. HEX is a six-digit code used in CSS, RGB describes a color by its red, green, and blue channels, and HSL describes it by hue, saturation, and lightness, which is often easier to adjust by hand. The converter translates between all three instantly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a tint, and how is it different from a shade?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A tint is a color mixed with white, which makes it lighter; a shade is a color mixed with black, which makes it darker. A full ramp of tints and shades from one base color is the backbone of most design systems."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use these tools on my phone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every tool is mobile-responsive, so you can check contrast, convert a color, or build a palette from your phone's browser, with nothing to install."
+        }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6861970842221337" crossorigin="anonymous"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -192,6 +265,20 @@
       <h2 id="why-heading">Why these tools?</h2>
       <p>Designers waste time hopping between ad-heavy sites and half-broken converters. These tools are intentionally small, accurate, and private. They implement the WCAG luminance and contrast formulas exactly, round correctly, and keep every color on your machine.</p>
 
+      <h2>How to use Chroma Palette</h2>
+      <p>Start with the live workbench above: drag the hue slider to explore a five-color scheme, or press Shuffle for a fresh one, then click any swatch to copy its HEX value. When you need precision, open the dedicated tool. Every tool works the same way: enter a color, see the result instantly, and copy the output — HEX, RGB, HSL, CSS variables, or JSON — with one click. There is nothing to install and nothing to save: each tool stores its current state in the page URL, so you can bookmark a palette or send the link to a teammate and they will see exactly the same colors.</p>
+      <p>A typical workflow looks like this: generate a palette, check the contrast of your text colors against your background with the <a href="/color-contrast-checker/">Contrast Checker</a>, build a tint and shade ramp for your primary color with the <a href="/color-shades-generator/">Shades Generator</a>, and export the result as CSS variables for your design system. If you are starting from an existing brand color, the <a href="/hex-to-rgb/">converter</a> translates it into whatever format your code needs.</p>
+
+      <h2>What is WCAG contrast, and why does it matter?</h2>
+      <p>The Web Content Accessibility Guidelines (WCAG) define how much contrast text needs against its background to be readable. For normal text, level AA — the standard most products aim for — requires a contrast ratio of at least 4.5:1; large text needs at least 3:1. Level AAA, the strictest tier, requires 7:1 for normal text. These numbers are not arbitrary: roughly one in twelve men and one in two hundred women live with some form of color vision deficiency, and low contrast is one of the most common accessibility failures on the web. Good contrast also helps everyone reading on a phone in bright sunlight or on a low-quality screen.</p>
+      <p>Chroma Palette's checker implements the WCAG 2.x relative luminance and contrast ratio formulas exactly, so the verdict you get is the same one an accessibility auditor would reach. A ratio of 4.49:1 correctly fails a 4.5:1 requirement — the tool never rounds a failing color into a pass. Learn more in our guide to <a href="/blog/wcag-contrast-ratio-explained/">how the WCAG contrast ratio is calculated</a> and the difference between <a href="/blog/contrast-checker-aa-vs-aaa/">AA and AAA</a>.</p>
+
+      <h2>Building a palette that actually works</h2>
+      <p>A good palette is more than five pretty colors. Start with one primary color, add an accent that sits near it on the color wheel or directly opposite it, and reserve the lightest color for backgrounds and the darkest for text. Designers often use the 60-30-10 rule: about 60% of the interface in a dominant color, 30% in a secondary color, and 10% in an accent. Generate the ramp first — tints and shades of your primary color give you hover states, borders, and disabled states that always feel related — and check contrast before you fall in love with a combination, not after. Our guides to <a href="/blog/color-theory-ui-designers/">color theory for UI designers</a> and <a href="/blog/accessible-color-palette/">building an accessible palette</a> walk through the full process.</p>
+
+      <h2>Your colors stay on your device</h2>
+      <p>Every tool runs entirely in your browser. The colors you type or paste are processed locally in JavaScript and never sent to a server, so your in-progress brand colors and client work stay private. There are no accounts, no uploads, and no tracking of your colors.</p>
+
       <h2>Frequently asked questions</h2>
       <details class="faq">
         <summary>Do I need to create an account?</summary>
@@ -204,6 +291,18 @@
       <details class="faq">
         <summary>Can I share my colors with someone?</summary>
         <p>Yes. Each tool stores its current state in the URL, so you can copy the link and the recipient sees the same colors.</p>
+      </details>
+      <details class="faq">
+        <summary>What is the difference between HEX, RGB, and HSL?</summary>
+        <p>They describe the same color in different ways. HEX is a six-digit code used in CSS, RGB describes a color by its red, green, and blue channels, and HSL describes it by hue, saturation, and lightness, which is often easier to adjust by hand. The <a href="/hex-to-rgb/">converter</a> translates between all three instantly — see also our guide to <a href="/blog/hex-vs-rgb-vs-hsl/">HEX vs RGB vs HSL</a>.</p>
+      </details>
+      <details class="faq">
+        <summary>What is a tint, and how is it different from a shade?</summary>
+        <p>A tint is a color mixed with white, which makes it lighter; a shade is a color mixed with black, which makes it darker. A full ramp of tints and shades from one base color is the backbone of most design systems. The <a href="/color-shades-generator/">Shades Generator</a> builds that ramp for you, and our <a href="/blog/tints-and-shades-guide/">guide to tints, shades, and tones</a> explains when to use each step.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I use these tools on my phone?</summary>
+        <p>Yes. Every tool is mobile-responsive, so you can check contrast, convert a color, or build a palette from your phone's browser, with nothing to install.</p>
       </details>
     </section>
   </main>

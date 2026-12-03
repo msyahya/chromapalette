@@ -22,6 +22,7 @@
 - [x] Schema `FAQPage` di 6 tool page (16 Okt 2026)
 - [x] Blog `/blog/` live dengan 8 artikel komprehensif long-tail (16 Okt 2026)
 - [x] Konten substantif siap untuk review AdSense (16 Okt 2026)
+- [ ] **Koreksi 3 Des 2026: situs DITOLAK AdSense 12 Nov 2026 — alasan "Konten tanpa manfaat" (Low value content).** Homepage saat itu cuma ~380 kata, kode AdSense tidak terpasang, Privacy Policy belum menyebut AdSense eksplisit. Perbaikan 3 Des 2026: homepage diperkaya jadi ~1.100 kata + FAQ (6 pertanyaan) + internal link, Privacy Policy diperbarui (AdSense + cookie DoubleClick + opt-out), kode AdSense dipasang di 28 halaman, schema WebApplication + FAQPage di homepage. **JANGAN ajukan ulang sebelum situs terindeks Google dan ada trafik organik (Fase 1 masih belum dikerjakan).**
 - [ ] Belum terverifikasi di Search Console / Analytics (butuh akun Google pemilik situs)
 
 ---
@@ -100,8 +101,14 @@ Struktur per halaman (rekomendasi):
 
 ### 2.3 Schema tambahan
 - [x] `FAQPage` JSON-LD di 6 tool page (16 Okt 2026)
+- [x] `FAQPage` JSON-LD di homepage, 6 pertanyaan (3 Des 2026)
 - [x] `BreadcrumbList` JSON-LD di halaman tool (sudah ada di semua tool page)
-- [ ] `SoftwareApplication` atau `WebApplication` di homepage (opsional)
+- [x] `SoftwareApplication` atau `WebApplication` di homepage — `WebApplication` ditambahkan (3 Des 2026)
+
+### 2.4 Homepage (tambahan 3 Des 2026 — menutup celah penolakan AdSense)
+- [x] Homepage diperkaya: cara pakai, WCAG contrast, membangun palet, privasi client-side (~730 kata baru, total ~1.100 kata; sebelumnya ~380 kata)
+- [x] FAQ homepage diperluas 3 → 6 pertanyaan, dengan internal link ke tool + blog
+- [x] Privacy Policy diperbarui: menyebut Google AdSense eksplisit, cookie DoubleClick, link opt-out (Ads Settings + aboutads.info), banner consent EEA/UK; "five tools" → "six tools"
 
 ---
 
@@ -128,9 +135,9 @@ Struktur per halaman (rekomendasi):
 - [ ] https://adsense.google.com → Sign up
 - [ ] Isi alamat situs `chromapalette.com`
 - [ ] Verifikasi alamat & pembayaran (butuh alamat fisik + bank)
-- [ ] Copy kode AdSense (`adsbygoogle.js` + snippet)
-- [ ] Tempel kode di `<head>` semua halaman (lihat "Integrasi teknis")
-- [ ] Submit review → tunggu 2–4 minggu (bisa lebih)
+- [x] Copy kode AdSense (`adsbygoogle.js` + snippet) — `ca-pub-6861970842221337` (3 Des 2026)
+- [x] Tempel kode di `<head>` semua halaman (lihat "Integrasi teknis") — terpasang di 28 halaman, masing-masing tepat 1x, terverifikasi 3 Des 2026 (tidak termasuk `tests/color.test.html`)
+- [ ] Submit review → tunggu 2–4 minggu (bisa lebih) — **JANGAN dulu: tunggu indeks + trafik (lihat koreksi 3 Des 2026 di atas)**
 
 ### Setelah approve
 - [ ] Aktifkan **Auto Ads** (paling mudah) ATAU
